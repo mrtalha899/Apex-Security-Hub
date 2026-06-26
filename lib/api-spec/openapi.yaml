@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: MohsinApex-Threats API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: search
+    description: Secure intelligence search operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,50 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /search:
+    get:
+      operationId: search
+      tags: [search]
+      summary: Search by phone or CNIC
+      description: Secure intelligence lookup by phone number or CNIC
+      parameters:
+        - name: phone
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Pakistan mobile number (03XX / 3XX / 92XX format)
+        - name: cnic
+          in: query
+          required: false
+          schema:
+            type: string
+          description: 13-digit Pakistan CNIC (no dashes)
+      responses:
+        "200":
+          description: Record found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResult"
+        "400":
+          description: Invalid format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: No record found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: Service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +79,47 @@ components:
           type: string
       required:
         - status
-
+    PersonRecord:
+      type: object
+      properties:
+        Name:
+          type: string
+        CNIC:
+          type: ["string", "null"]
+        Mobile:
+          type: string
+        ADDRESS:
+          type: string
+      required:
+        - Name
+        - Mobile
+        - ADDRESS
+    SearchResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        type:
+          type: string
+        total:
+          type: ["integer", "null"]
+        data:
+          oneOf:
+            - $ref: "#/components/schemas/PersonRecord"
+            - type: array
+              items:
+                $ref: "#/components/schemas/PersonRecord"
+      required:
+        - success
+        - type
+        - data
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        error:
+          type: string
+      required:
+        - success
+        - error
