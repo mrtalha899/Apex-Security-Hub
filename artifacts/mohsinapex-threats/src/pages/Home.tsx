@@ -59,20 +59,20 @@ export default function Home() {
           <span className="text-xs font-medium text-white/80 tracking-wide uppercase">System Online & Secure</span>
         </motion.div>
 
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-5xl md:text-7xl font-bold tracking-tighter text-white mb-6 leading-tight max-w-4xl drop-shadow-2xl"
+          className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter text-white mb-6 leading-tight max-w-4xl drop-shadow-2xl"
         >
           MohsinApex<span className="text-[#00d4ff]">-</span>Threats
         </motion.h1>
         
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg md:text-xl text-white/60 mb-10 max-w-2xl font-light"
+          className="text-base sm:text-lg md:text-xl text-white/60 mb-8 sm:mb-10 max-w-2xl font-light px-2"
         >
           Pakistan's Premier Digital Safety & Intelligence Platform. Empowering citizens with military-grade verification tools.
         </motion.p>
@@ -89,18 +89,21 @@ export default function Home() {
             
             <form onSubmit={handleSearch} className="relative flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1 flex items-center">
-                <Search className="absolute left-4 w-5 h-5 text-white/40" />
+                <Search className="absolute left-4 w-5 h-5 text-white/40 pointer-events-none" />
                 <input
-                  type="text"
+                  type="search"
+                  inputMode="numeric"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Enter Phone (03XX) or CNIC (13 digits)..."
-                  className="w-full bg-black/20 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#00d4ff]/50 transition-all font-mono"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  className="w-full bg-black/20 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#00d4ff]/50 transition-all font-mono text-base"
                 />
               </div>
-              <button 
+              <button
                 type="submit"
-                className="group relative px-8 py-4 rounded-xl gradient-bg text-white font-bold overflow-hidden shadow-[0_0_20px_rgba(0,212,255,0.4)] hover:shadow-[0_0_30px_rgba(123,47,252,0.6)] transition-shadow"
+                className="group relative px-6 sm:px-8 py-4 rounded-xl gradient-bg text-white font-bold overflow-hidden shadow-[0_0_20px_rgba(0,212,255,0.4)] hover:shadow-[0_0_30px_rgba(123,47,252,0.6)] active:scale-95 transition-all min-h-[56px]"
               >
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
                 <span className="relative flex items-center gap-2">
