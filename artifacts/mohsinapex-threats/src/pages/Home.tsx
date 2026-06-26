@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import {
   Search, Shield, Server, Lock, UserCheck, AlertTriangle,
-  ChevronRight, Activity, AlertOctagon, ArrowRight, ChevronDown, Phone
+  ChevronRight, Activity, AlertOctagon, ArrowRight, ChevronDown, Phone, CreditCard
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -87,17 +87,43 @@ export default function Home() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="w-full max-w-xl"
         >
+          {/* Mode toggle pills */}
+          <div className="flex items-center gap-2 mb-2 justify-center">
+            <button
+              type="button"
+              onClick={() => setIsCnic(false)}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
+                !isCnic
+                  ? "bg-[#00d4ff]/20 border-[#00d4ff]/60 text-[#00d4ff] shadow-[0_0_10px_rgba(0,212,255,0.2)]"
+                  : "bg-white/[0.04] border-white/10 text-white/45 hover:text-white/70 hover:border-white/20"
+              }`}
+            >
+              <Phone className="w-3 h-3" /> SIM / Phone
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsCnic(true)}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
+                isCnic
+                  ? "bg-[#7b2ffc]/20 border-[#7b2ffc]/60 text-[#a78bfa] shadow-[0_0_10px_rgba(123,47,252,0.2)]"
+                  : "bg-white/[0.04] border-white/10 text-white/45 hover:text-white/70 hover:border-white/20"
+              }`}
+            >
+              <CreditCard className="w-3 h-3" /> CNIC
+            </button>
+          </div>
+
           <div className="glass-card rounded-2xl p-2 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-[#00d4ff]/10 to-[#7b2ffc]/10 opacity-50 pointer-events-none" />
             <form onSubmit={handleSearch} className="relative flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1 flex items-center">
                 <Search className="absolute left-4 w-4 h-4 text-white/40 pointer-events-none" />
                 <input
-                  type="search"
+                  type={isCnic ? "text" : "tel"}
                   inputMode="numeric"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Phone (03XX) or CNIC (13 digits)..."
+                  onChange={(e) => setSearchQuery(e.target.value.replace(/\D/g, ""))}
+                  placeholder={isCnic ? "Enter 13-digit CNIC..." : "Enter phone 03XXXXXXXXX..."}
                   autoComplete="off"
                   autoCorrect="off"
                   className="w-full bg-black/20 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#00d4ff]/50 transition-all font-mono text-base"
@@ -113,18 +139,8 @@ export default function Home() {
                 </span>
               </button>
             </form>
-            <div className="flex justify-center items-center gap-3 mt-2 text-xs text-white/45">
-              <label className="flex items-center gap-1.5 cursor-pointer hover:text-white transition-colors">
-                <input
-                  type="checkbox"
-                  checked={isCnic}
-                  onChange={(e) => setIsCnic(e.target.checked)}
-                  className="rounded border-white/20 bg-white/5 text-[#00d4ff] focus:ring-[#00d4ff] focus:ring-offset-0"
-                />
-                Force CNIC
-              </label>
-              <span className="hidden sm:inline opacity-40">•</span>
-              <span className="flex items-center gap-1"><Lock className="w-3 h-3" /> 256-bit Encrypted</span>
+            <div className="flex justify-center items-center gap-1.5 mt-2 text-xs text-white/40">
+              <Lock className="w-3 h-3" /> End-to-end encrypted · Zero logging
             </div>
           </div>
         </motion.div>

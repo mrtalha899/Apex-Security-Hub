@@ -144,7 +144,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-1 pt-24 pb-12 flex flex-col">
+      <main className="flex-1 pt-16 md:pt-20 pb-12 flex flex-col">
         <AnimatePresence mode="wait">
           <motion.div
             key={location}
