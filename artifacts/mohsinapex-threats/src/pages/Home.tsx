@@ -304,7 +304,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ── Pro Banner ── */}
+      {/* ── API Developer Banner ── */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -312,20 +312,45 @@ export default function Home() {
         className="mb-4 relative overflow-hidden rounded-2xl p-[1px]"
       >
         <div className="absolute inset-0 gradient-bg" />
-        <div className="relative bg-[#0a0e1a] px-6 py-5 md:px-8 md:py-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 z-10">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#00d4ff] mb-2 uppercase tracking-wider">
-              <Shield className="w-3 h-3" /> Pro Verification
+        <div className="relative bg-[#0a0e1a] px-6 py-5 md:px-8 md:py-6 rounded-2xl z-10">
+          {/* Top row */}
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="flex-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#00d4ff] mb-3 uppercase tracking-wider font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00d4ff] animate-pulse" /> Paid API — Now Available
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-1.5 leading-snug">
+                Build Apps on <span className="text-[#00d4ff]">Real Intelligence Data</span>
+              </h2>
+              <p className="text-white/55 text-sm max-w-md leading-relaxed">
+                Get direct REST API access to Pakistan's SIM &amp; CNIC database. JSON responses, sub-3s latency, and 99.9% uptime — integrate in under an hour.
+              </p>
             </div>
-            <h2 className="text-xl font-bold text-white mb-1">Need Uncompromising Accuracy?</h2>
-            <p className="text-white/60 text-sm max-w-md">Licensed intelligence APIs deliver verified records that free tools cannot access.</p>
+
+            {/* CTA */}
+            <a
+              href="mailto:talkmohsin.pk@gmail.com?subject=API Access Request"
+              className="shrink-0 self-start sm:self-center flex items-center gap-2 px-5 py-3 rounded-xl gradient-bg text-white font-bold whitespace-nowrap shadow-[0_0_18px_rgba(0,212,255,0.35)] hover:shadow-[0_0_28px_rgba(123,47,252,0.5)] active:scale-95 transition-all text-sm"
+            >
+              Request API Access
+            </a>
           </div>
-          <button
-            onClick={() => setLocation("/lookup")}
-            className="px-6 py-3 rounded-xl gradient-bg text-white font-bold whitespace-nowrap shadow-[0_0_18px_rgba(0,212,255,0.35)] hover:shadow-[0_0_28px_rgba(123,47,252,0.5)] active:scale-95 transition-all text-sm"
-          >
-            Access Intelligence Tool
-          </button>
+
+          {/* Feature pills */}
+          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/[0.07]">
+            {[
+              "REST / JSON",
+              "Phone Lookup",
+              "CNIC Lookup",
+              "Sub-3s Response",
+              "Per-query Pricing",
+              "Dedicated Support",
+            ].map((f) => (
+              <span key={f} className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-white/60 text-xs font-mono">
+                {f}
+              </span>
+            ))}
+          </div>
         </div>
       </motion.section>
 
