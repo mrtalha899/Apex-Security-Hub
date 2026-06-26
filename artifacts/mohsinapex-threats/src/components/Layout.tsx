@@ -19,11 +19,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [location]);
 
   const navLinks = [
-    { href: "/",        label: "Home" },
-    { href: "/about",   label: "About" },
-    { href: "/safety",  label: "Safety" },
-    { href: "/faq",     label: "FAQ" },
-    { href: "/contact", label: "Contact" },
+    { href: "/",       label: "Home" },
+    { href: "/about",  label: "About" },
+    { href: "/safety", label: "Safety" },
+    { href: "/faq",    label: "FAQ" },
   ];
 
   return (
@@ -207,7 +206,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p className="text-xs text-white/35">© 2026 Mohsin Raza – MohsinApex-Threats. All rights reserved.</p>
+            <p className="text-xs text-white/35">© 2026 MohsinApex-Threats. All rights reserved.</p>
             <p className="text-xs text-white/35">For legitimate verification purposes only.</p>
           </div>
         </div>
