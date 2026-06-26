@@ -57,7 +57,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Shield className="w-5 h-5 text-[#00d4ff] relative z-10 group-hover:scale-110 transition-transform duration-300" />
                 <div className="absolute inset-0 gradient-bg opacity-20 group-hover:opacity-40 transition-opacity" />
               </div>
-              <span className="text-sm sm:text-xl font-bold tracking-tight text-white">
+              <span className="text-base sm:text-2xl font-bold tracking-tight text-white">
                 MohsinApex<span className="text-[#00d4ff]">-</span>Threats
               </span>
             </Link>

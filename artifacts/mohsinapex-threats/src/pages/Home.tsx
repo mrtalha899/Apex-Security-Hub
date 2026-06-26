@@ -66,18 +66,20 @@ export default function Home() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-white mb-3 leading-tight max-w-3xl drop-shadow-2xl"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 leading-snug max-w-2xl drop-shadow-2xl"
         >
-          MohsinApex<span className="text-[#00d4ff]">-</span>Threats
+          Unmask Any{" "}
+          <span className="text-[#00d4ff]">Unknown Number</span>{" "}
+          or <span className="text-[#a78bfa]">CNIC</span> in Seconds
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
-          className="text-sm sm:text-base md:text-lg text-white/60 mb-6 max-w-xl font-light px-2"
+          className="text-sm sm:text-base text-white/55 mb-6 max-w-md font-light px-2"
         >
-          Pakistan's Premier Digital Safety & Intelligence Platform.
+          Real owner · Registered address · Linked SIMs — all from one secure lookup.
         </motion.p>
 
         {/* Search bar */}
