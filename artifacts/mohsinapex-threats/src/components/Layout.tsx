@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Shield, Menu, X, ChevronRight } from "lucide-react";
+import { Shield, Menu, X, ChevronRight, Github, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -9,24 +9,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location]);
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/lookup", label: "Lookup" },
-    { href: "/about", label: "About" },
-    { href: "/safety", label: "Safety" },
-    { href: "/faq", label: "FAQ" },
+    { href: "/",        label: "Home" },
+    { href: "/about",   label: "About" },
+    { href: "/safety",  label: "Safety" },
+    { href: "/faq",     label: "FAQ" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -37,15 +33,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00d4ff]/20 blur-[120px] animate-blob mix-blend-screen" />
         <div className="absolute top-[20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#7b2ffc]/20 blur-[120px] animate-blob animation-delay-2000 mix-blend-screen" />
         <div className="absolute bottom-[-20%] left-[20%] w-[40%] h-[40%] rounded-full bg-[#006633]/20 blur-[120px] animate-blob animation-delay-4000 mix-blend-screen" />
-        {/* Subtle noise overlay */}
-        <div 
-          className="absolute inset-0 opacity-[0.03]" 
+        <div
+          className="absolute inset-0 opacity-[0.03]"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
         />
       </div>
 
       {/* Navigation */}
-      <header 
+      <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? "glass-panel py-3" : "bg-transparent py-5"
         }`}
@@ -67,15 +62,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
-                  <Link 
-                    key={link.href} 
+                  <Link
+                    key={link.href}
                     href={link.href}
                     className={`relative px-4 py-2 text-sm font-medium transition-colors ${
                       isActive ? "text-white" : "text-white/60 hover:text-white"
                     }`}
                   >
                     {isActive && (
-                      <motion.div 
+                      <motion.div
                         layoutId="navIndicator"
                         className="absolute inset-0 rounded-full bg-white/10"
                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
@@ -87,19 +82,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            <div className="hidden md:flex items-center">
-              <Link href="/lookup" className="relative group overflow-hidden rounded-full p-[1px]">
-                <span className="absolute inset-0 gradient-bg opacity-70 group-hover:opacity-100 transition-opacity" />
-                <div className="relative bg-[#0a0e1a] px-5 py-2 rounded-full flex items-center gap-2 group-hover:bg-transparent transition-colors duration-300">
-                  <span className="text-sm font-semibold text-white">Pro Access</span>
-                  <ChevronRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
-            </div>
-
             {/* Mobile Toggle */}
-            <button 
-              className="md:hidden p-2 text-white/70 hover:text-white"
+            <button
+              className="md:hidden p-2 text-white/70 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X /> : <Menu />}
@@ -121,8 +106,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
-                  <Link 
-                    key={link.href} 
+                  <Link
+                    key={link.href}
                     href={link.href}
                     className={`px-4 py-3 rounded-xl flex items-center justify-between transition-colors ${
                       isActive ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/5 hover:text-white"
@@ -133,11 +118,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 );
               })}
-              <div className="mt-2 pt-2 border-t border-white/10 px-2">
-                <Link href="/lookup" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl gradient-bg text-white font-medium shadow-[0_0_15px_rgba(0,212,255,0.3)]">
-                  Pro Access
-                </Link>
-              </div>
             </div>
           </motion.div>
         )}
@@ -161,50 +141,74 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Footer */}
       <footer className="mt-auto border-t border-white/10 bg-[#0a0e1a]/80 backdrop-blur-md relative z-10">
-        <div className="container mx-auto px-4 py-8 md:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="container mx-auto px-4 py-8 md:py-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+            {/* Brand */}
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Shield className="w-6 h-6 text-[#7b2ffc]" />
-                <span className="text-lg font-bold text-white">MohsinApex-Threats</span>
+              <div className="flex items-center gap-2 mb-3">
+                <Shield className="w-5 h-5 text-[#7b2ffc]" />
+                <span className="text-base font-bold text-white">MohsinApex-Threats</span>
               </div>
-              <p className="text-sm text-white/60 max-w-sm">
+              <p className="text-sm text-white/55 max-w-sm leading-relaxed">
                 Pakistan's Premier Digital Safety & Intelligence Platform. Empowering citizens through secure intelligence access.
               </p>
             </div>
-            
+
+            {/* Quick Links */}
             <div>
-              <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-              <div className="grid grid-cols-2 gap-2">
+              <h4 className="font-semibold text-white mb-3 text-sm">Quick Links</h4>
+              <div className="grid grid-cols-2 gap-y-2 gap-x-4">
                 {navLinks.map(link => (
-                  <Link key={link.href} href={link.href} className="text-sm text-white/60 hover:text-[#00d4ff] transition-colors">
+                  <Link key={link.href} href={link.href} className="text-sm text-white/55 hover:text-[#00d4ff] transition-colors">
                     {link.label}
                   </Link>
                 ))}
               </div>
             </div>
 
+            {/* Contact / Support */}
             <div>
-              <h4 className="font-semibold text-white mb-4">Urgent Support</h4>
-              <p className="text-sm text-white/60 mb-4">Facing a digital threat? Contact for immediate guidance.</p>
-              <a 
-                href="https://wa.me/923254834280" 
-                target="_blank" 
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#006633]/20 border border-[#006633]/40 text-white hover:bg-[#006633]/40 transition-colors text-sm font-medium"
-              >
-                WhatsApp Support
-              </a>
+              <h4 className="font-semibold text-white mb-3 text-sm">Contact Mohsin</h4>
+              <div className="space-y-2">
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/923254834280"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#006633]/15 border border-[#006633]/35 text-white hover:bg-[#006633]/30 hover:border-[#006633]/60 transition-all text-sm font-medium group"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#00e676] shrink-0">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.405-.883-.733-1.48-1.64-1.653-1.937-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                  </svg>
+                  <span className="group-hover:text-[#00e676] transition-colors">+92 325 4834280</span>
+                </a>
+
+                {/* Email */}
+                <a
+                  href="mailto:talkmohsin.pk@gmail.com"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#00d4ff]/8 border border-[#00d4ff]/20 text-white hover:bg-[#00d4ff]/15 hover:border-[#00d4ff]/40 transition-all text-sm group"
+                >
+                  <Mail className="w-4 h-4 text-[#00d4ff] shrink-0" />
+                  <span className="group-hover:text-[#00d4ff] transition-colors truncate">talkmohsin.pk@gmail.com</span>
+                </a>
+
+                {/* GitHub */}
+                <a
+                  href="https://github.com/theofficialmohsin"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white hover:bg-white/10 hover:border-white/25 transition-all text-sm group"
+                >
+                  <Github className="w-4 h-4 text-white/70 shrink-0" />
+                  <span className="group-hover:text-white transition-colors text-white/70">@theofficialmohsin</span>
+                </a>
+              </div>
             </div>
           </div>
-          
-          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-white/40">
-              © 2026 MohsinRaza – MohsinApex-Threats. All rights reserved.
-            </p>
-            <p className="text-xs text-white/40">
-              For legitimate verification purposes only.
-            </p>
+
+          <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p className="text-xs text-white/35">© 2026 Mohsin Raza – MohsinApex-Threats. All rights reserved.</p>
+            <p className="text-xs text-white/35">For legitimate verification purposes only.</p>
           </div>
         </div>
       </footer>
