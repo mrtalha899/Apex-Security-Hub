@@ -91,8 +91,8 @@ export default function Admin() {
           className="glass-card rounded-2xl p-8 w-full"
         >
           <div className="flex flex-col items-center mb-6">
-            <div className="w-14 h-14 rounded-2xl bg-[#f0b429]/10 border border-[#f0b429]/30 flex items-center justify-center mb-3">
-              <Lock className="w-6 h-6 text-[#f0b429]" />
+            <div className="w-14 h-14 rounded-2xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 flex items-center justify-center mb-3">
+              <Lock className="w-6 h-6 text-[#38bdf8]" />
             </div>
             <h1 className="text-2xl font-bold text-white">Admin Access</h1>
             <p className="text-white/50 text-sm mt-1">Reports & feedback dashboard</p>
@@ -104,7 +104,7 @@ export default function Admin() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter admin password"
-              className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 text-base"
+              className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#38bdf8]/50 focus:ring-1 focus:ring-[#38bdf8]/50 text-base"
             />
             {error && <p className="text-[#ff1744] text-sm text-center">{error}</p>}
             <button
@@ -124,7 +124,7 @@ export default function Admin() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Shield className="w-6 h-6 text-[#f0b429]" />
+            <Shield className="w-6 h-6 text-[#38bdf8]" />
             Admin Dashboard
           </h1>
           <p className="text-white/50 text-sm mt-0.5">
@@ -147,28 +147,28 @@ export default function Admin() {
           onClick={() => setTab("reports")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
             tab === "reports"
-              ? "bg-[#f0b429]/15 border border-[#f0b429]/40 text-[#f0b429]"
+              ? "bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8]"
               : "glass-card text-white/50 hover:text-white"
           }`}
         >
           <Flag className="w-4 h-4" />
           Flagged Numbers
           {reports.length > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-[#f0b429]/20 text-[#f0b429] text-xs">{reports.length}</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-[#38bdf8]/20 text-[#38bdf8] text-xs">{reports.length}</span>
           )}
         </button>
         <button
           onClick={() => setTab("feedback")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
             tab === "feedback"
-              ? "bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676]"
+              ? "bg-[#22d3ee]/15 border border-[#22d3ee]/40 text-[#22d3ee]"
               : "glass-card text-white/50 hover:text-white"
           }`}
         >
           <MessageCircle className="w-4 h-4" />
           Messages
           {feedback.length > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-[#00e676]/20 text-[#00e676] text-xs">{feedback.length}</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-[#22d3ee]/20 text-[#22d3ee] text-xs">{feedback.length}</span>
           )}
         </button>
       </div>
@@ -197,14 +197,14 @@ export default function Admin() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: -20 }}
-                  className="glass-card rounded-2xl p-4 border-l-4 border-l-[#f0b429]"
+                  className="glass-card rounded-2xl p-4 border-l-4 border-l-[#38bdf8]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <Phone className="w-4 h-4 text-[#f0b429] shrink-0" />
+                        <Phone className="w-4 h-4 text-[#38bdf8] shrink-0" />
                         <span className="text-white font-mono font-bold text-base">{r.number}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-[#f0b429]/10 border border-[#f0b429]/30 text-[#f0b429] text-xs font-semibold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-[#38bdf8] text-xs font-semibold">
                           {REASONS[r.reason] ?? r.reason}
                         </span>
                       </div>
@@ -251,12 +251,12 @@ export default function Admin() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="glass-card rounded-2xl p-4 border-l-4 border-l-[#00e676]"
+                className="glass-card rounded-2xl p-4 border-l-4 border-l-[#22d3ee]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <User className="w-4 h-4 text-[#00e676] shrink-0" />
+                      <User className="w-4 h-4 text-[#22d3ee] shrink-0" />
                       <span className="text-white font-semibold text-sm">{f.name}</span>
                     </div>
                     <p className="text-white/70 text-sm leading-relaxed mb-2">{f.message}</p>

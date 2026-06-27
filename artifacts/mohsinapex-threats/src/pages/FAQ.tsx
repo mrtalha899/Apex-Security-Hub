@@ -42,8 +42,8 @@ export default function FAQ() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-12"
       >
-        <div className="w-16 h-16 rounded-2xl bg-[#f0b429]/10 flex items-center justify-center mx-auto mb-6 border border-[#f0b429]/30 shadow-[0_0_20px_rgba(0,212,255,0.2)]">
-          <HelpCircle className="w-8 h-8 text-[#f0b429]" />
+        <div className="w-16 h-16 rounded-2xl bg-[#38bdf8]/10 flex items-center justify-center mx-auto mb-6 border border-[#38bdf8]/30 shadow-[0_0_20px_rgba(0,212,255,0.2)]">
+          <HelpCircle className="w-8 h-8 text-[#38bdf8]" />
         </div>
         <h1 className="text-4xl font-bold text-white mb-4">Frequently Asked Questions</h1>
         <p className="text-white/60">Everything you need to know about the platform and how it works.</p>
@@ -75,8 +75,8 @@ export default function FAQ() {
         transition={{ delay: 0.4 }}
         className="mt-12 text-center"
       >
-        <div className="inline-flex flex-col items-center p-6 glass-card rounded-2xl border-[#10b981]/30">
-          <MessageSquare className="w-8 h-8 text-[#10b981] mb-3" />
+        <div className="inline-flex flex-col items-center p-6 glass-card rounded-2xl border-[#818cf8]/30">
+          <MessageSquare className="w-8 h-8 text-[#818cf8] mb-3" />
           <h3 className="text-lg font-bold text-white mb-2">Still have questions?</h3>
           <p className="text-white/50 text-sm mb-4">I'm available to help with specific inquiries.</p>
           <a 

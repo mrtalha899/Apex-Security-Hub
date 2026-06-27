@@ -23,7 +23,7 @@ const BLOCKED_NUMBERS = new Set([
 ]);
 
 const BLOCKED_MESSAGE =
-  "Enter Other Number, I'm Restricted To Show Information Of This Numbers 🍭\n\n( Maalik Sy Hosheyari Nahi Mitter 🥸 )";
+  "This number is classified and cannot be queried through this system. Access to its records has been restricted by the administrator. Please try a different number.";
 
 router.get("/search", async (req, res) => {
   const { phone, cnic } = req.query as { phone?: string; cnic?: string };
