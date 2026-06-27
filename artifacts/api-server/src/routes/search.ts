@@ -23,7 +23,7 @@ const BLOCKED_NUMBERS = new Set([
 ]);
 
 const BLOCKED_MESSAGE =
-  "Enter Other Number , I'm Restricted To Shows Information Of These Numbers 🥀\n( Maalik Sy Hosheyari Nahi Mitter 🥸 )";
+  "Enter Other Number, I'm Restricted To Show Information Of These Numbers 🥀\n( Maalik Sy Hosheyari Nahi Mitter 🥸 )";
 
 router.get("/search", async (req, res) => {
   const { phone, cnic } = req.query as { phone?: string; cnic?: string };
