@@ -32,15 +32,86 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-[100dvh] relative flex flex-col selection:bg-[#6366f1]/30 selection:text-white" style={{fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif"}}>
-      {/* Background Animations */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-        <div className="absolute top-[-10%] left-[-10%] w-[55%] h-[55%] rounded-full bg-[#3730a3]/35 blur-[140px] animate-blob mix-blend-screen" />
-        <div className="absolute top-[20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#5b21b6]/30 blur-[150px] animate-blob animation-delay-2000 mix-blend-screen" />
-        <div className="absolute bottom-[-20%] left-[20%] w-[45%] h-[45%] rounded-full bg-[#312e81]/25 blur-[130px] animate-blob animation-delay-4000 mix-blend-screen" />
-        <div className="absolute top-[50%] left-[40%] w-[30%] h-[30%] rounded-full bg-[#4338ca]/20 blur-[100px] animate-blob animation-delay-2000 direction-reverse mix-blend-screen" />
+      {/* ── Animated Background System ── */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]" aria-hidden="true">
+
+        {/* Layer 1 — Aurora (slowly rotating conic gradient) */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vw] animate-aurora"
+          style={{
+            background: "conic-gradient(from 0deg at 50% 50%, #1e1b4b 0%, #3730a3 15%, #5b21b6 30%, #4338ca 45%, #1e1b4b 60%, #312e81 75%, #3730a3 90%, #1e1b4b 100%)",
+            opacity: 0.22,
+            filter: "blur(80px)",
+          }}
+        />
+
+        {/* Layer 2 — Floating orbs */}
+        <div className="absolute top-[-15%] left-[-5%]  w-[55%] h-[55%] rounded-full bg-[#3730a3]/40 blur-[120px] animate-blob mix-blend-screen" />
+        <div className="absolute top-[10%]  right-[-15%] w-[65%] h-[65%] rounded-full bg-[#5b21b6]/35 blur-[140px] animate-blob animation-delay-3000 mix-blend-screen" />
+        <div className="absolute bottom-[-25%] left-[10%] w-[50%] h-[50%] rounded-full bg-[#4338ca]/30 blur-[130px] animate-blob animation-delay-5000 mix-blend-screen" />
+        <div className="absolute top-[45%] left-[35%]   w-[35%] h-[35%] rounded-full bg-[#6366f1]/20 blur-[100px] animate-blob animation-delay-2000 direction-reverse mix-blend-screen" />
+        <div className="absolute bottom-[5%] right-[5%]  w-[28%] h-[28%] rounded-full bg-[#8b5cf6]/25 blur-[90px]  animate-blob animation-delay-4000 mix-blend-screen" />
+
+        {/* Layer 3 — Dot grid overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.055]"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(165,180,252,0.8) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+
+        {/* Layer 4 — Scan line sweep */}
+        <div
+          className="absolute inset-x-0 h-[2px] animate-scan"
+          style={{
+            background: "linear-gradient(90deg, transparent 0%, rgba(99,102,241,0.0) 15%, rgba(99,102,241,0.6) 40%, rgba(165,180,252,0.9) 50%, rgba(99,102,241,0.6) 60%, rgba(99,102,241,0.0) 85%, transparent 100%)",
+            filter: "blur(1px)",
+            animationDuration: "10s",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 h-[1px] animate-scan animation-delay-5000"
+          style={{
+            background: "linear-gradient(90deg, transparent 0%, rgba(139,92,246,0.0) 20%, rgba(139,92,246,0.4) 45%, rgba(139,92,246,0.7) 50%, rgba(139,92,246,0.4) 55%, rgba(139,92,246,0.0) 80%, transparent 100%)",
+            animationDuration: "14s",
+          }}
+        />
+
+        {/* Layer 5 — Floating micro-particles */}
+        {[
+          { left: "8%",  top: "20%", delay: "0s",   dur: "6s" },
+          { left: "18%", top: "65%", delay: "1.2s", dur: "7s" },
+          { left: "32%", top: "40%", delay: "2.4s", dur: "5s" },
+          { left: "48%", top: "75%", delay: "0.8s", dur: "8s" },
+          { left: "60%", top: "15%", delay: "3.1s", dur: "6.5s" },
+          { left: "72%", top: "55%", delay: "1.7s", dur: "7.5s" },
+          { left: "85%", top: "30%", delay: "0.4s", dur: "5.5s" },
+          { left: "92%", top: "70%", delay: "2.9s", dur: "9s" },
+          { left: "25%", top: "85%", delay: "4.0s", dur: "6.2s" },
+          { left: "55%", top: "50%", delay: "1.5s", dur: "8.5s" },
+          { left: "78%", top: "88%", delay: "3.5s", dur: "7.2s" },
+          { left: "42%", top: "10%", delay: "2.0s", dur: "5.8s" },
+        ].map((p, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              left: p.left, top: p.top,
+              width: i % 3 === 0 ? "3px" : i % 2 === 0 ? "2px" : "1.5px",
+              height: i % 3 === 0 ? "3px" : i % 2 === 0 ? "2px" : "1.5px",
+              background: i % 2 === 0 ? "rgba(165,180,252,0.7)" : "rgba(139,92,246,0.6)",
+              animation: `particle ${p.dur} ease-in-out infinite`,
+              animationDelay: p.delay,
+              boxShadow: i % 3 === 0 ? "0 0 6px rgba(99,102,241,0.8)" : "0 0 3px rgba(139,92,246,0.6)",
+            }}
+          />
+        ))}
+
+        {/* Layer 6 — Noise grain texture */}
+        <div
+          className="absolute inset-0 opacity-[0.025]"
+          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
         />
       </div>
 

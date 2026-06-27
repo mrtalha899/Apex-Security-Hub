@@ -43,8 +43,15 @@ const containerVariants = {
   visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
 };
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 26 } },
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 24 } },
+};
+const wordVariants = {
+  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+  visible: (i: number) => ({
+    opacity: 1, y: 0, filter: "blur(0px)",
+    transition: { delay: i * 0.07, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+  }),
 };
 
 export default function Home() {
@@ -117,31 +124,62 @@ export default function Home() {
 
       {/* ── Hero ── */}
       <section className="relative flex flex-col items-center justify-center text-center pt-6 pb-8">
+
+        {/* Hero ambient glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#6366f1]/10 blur-[80px] pointer-events-none" />
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[300px] h-[150px] rounded-full bg-[#8b5cf6]/12 blur-[60px] pointer-events-none animate-float" />
+
+        {/* Status badge */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card mb-4 border-[#6366f1]/30"
+          initial={{ opacity: 0, scale: 0.8, y: -10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
+          className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card mb-5 border-[#6366f1]/30 animate-float"
         >
-          <span className="flex h-2 w-2 rounded-full bg-[#a5b4fc] animate-pulse" />
-          <span className="text-xs font-medium text-white/80 tracking-wide uppercase">System Online & Secure</span>
+          {/* Pulse rings behind dot */}
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[#a5b4fc]/50 animate-ping" />
+            <span className="relative flex h-2 w-2 rounded-full bg-[#a5b4fc]" />
+          </span>
+          <span className="text-xs font-semibold text-white/85 tracking-widest uppercase">System Online & Secure</span>
+          {/* Inner shimmer sweep */}
+          <span className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
+            <span
+              className="absolute inset-0"
+              style={{
+                background: "linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.12) 50%, transparent 65%)",
+                animation: "shimmer-sweep 3s ease-in-out infinite",
+              }}
+            />
+          </span>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 leading-snug max-w-2xl drop-shadow-2xl"
-        >
-          Unmask Any{" "}
-          <span className="text-[#6366f1]">Unknown Number</span>{" "}
-          or <span className="text-[#a5b4fc]">CNIC</span> in Seconds
-        </motion.h1>
+        {/* Word-by-word animated headline */}
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 leading-snug max-w-2xl drop-shadow-2xl">
+          {["Unmask", "Any"].map((word, i) => (
+            <motion.span key={word} custom={i} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em]">
+              {word}
+            </motion.span>
+          ))}
+          <motion.span custom={2} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em] text-[#6366f1]">Unknown</motion.span>
+          <motion.span custom={3} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.35em] text-[#8b5cf6]">Number</motion.span>
+          {["or"].map((word, i) => (
+            <motion.span key={word} custom={4 + i} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em]">
+              {word}
+            </motion.span>
+          ))}
+          <motion.span custom={5} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em] text-[#a5b4fc]">CNIC</motion.span>
+          {["in", "Seconds"].map((word, i) => (
+            <motion.span key={word} custom={6 + i} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em]">
+              {word}
+            </motion.span>
+          ))}
+        </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18 }}
+          initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.6, delay: 0.55 }}
           className="text-sm sm:text-base text-white/55 mb-6 max-w-md font-light px-2"
         >
           Real owner · Registered address · Linked SIMs — all from one secure lookup.
@@ -211,7 +249,7 @@ export default function Home() {
                     autoCorrect="off"
                     autoCapitalize="none"
                     spellCheck={false}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#6366f1]/50 focus:ring-1 focus:ring-[#6366f1]/50 transition-all font-mono tracking-wider text-base"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#6366f1]/60 focus:ring-2 focus:ring-[#6366f1]/30 focus:shadow-[0_0_24px_rgba(99,102,241,0.25)] transition-all duration-300 font-mono tracking-wider text-base"
                   />
                 </div>
                 <button
@@ -630,8 +668,9 @@ export default function Home() {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.015 }}
-              className="glass-card rounded-2xl p-5 flex gap-4 cursor-pointer group relative overflow-hidden"
+              whileHover={{ scale: 1.018, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="glass-card shimmer-card rounded-2xl p-5 flex gap-4 cursor-pointer group relative overflow-hidden"
               onClick={() => setLocation(f.link)}
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${f.accent} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400`} />
