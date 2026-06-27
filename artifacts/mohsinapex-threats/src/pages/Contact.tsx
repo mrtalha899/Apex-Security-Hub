@@ -46,7 +46,7 @@ export default function Contact() {
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">Direct WhatsApp</h3>
               <p className="text-white/60 mb-6 text-sm">The fastest way to reach me for urgent citizen safety matters.</p>
-              <div className="text-3xl font-mono text-[#00e676] font-light">+92 325 4834280</div>
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00e676]/15 border border-[#00e676]/30 text-[#00e676] font-semibold text-sm">Join WhatsApp Channel →</div>
             </div>
           </a>
 
