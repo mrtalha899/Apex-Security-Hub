@@ -10,6 +10,7 @@ import About from "@/pages/About";
 import Safety from "@/pages/Safety";
 import FAQ from "@/pages/FAQ";
 import Contact from "@/pages/Contact";
+import Admin from "@/pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,7 @@ function Router() {
         <Route path="/safety" component={Safety} />
         <Route path="/faq" component={FAQ} />
         <Route path="/contact" component={Contact} />
+        <Route path="/admin" component={Admin} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

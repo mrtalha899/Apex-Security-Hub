@@ -5,9 +5,11 @@ import type { ErrorType, ErrorResponse } from "@workspace/api-client-react";
 import {
   Search, Shield, Server, Lock, UserCheck, AlertTriangle,
   ChevronRight, Activity, AlertOctagon, ArrowRight, ChevronDown,
-  Phone, CreditCard, CheckCircle2, AlertCircle, Copy, Info
+  Phone, CreditCard, CheckCircle2, AlertCircle, Copy, Info, Flag, X, Send
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 type SearchError = ErrorType<ErrorResponse>;
 
@@ -55,6 +57,11 @@ export default function Home() {
   const [isSearching, setIsSearching] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("");
+  const [reportDetails, setReportDetails] = useState("");
+  const [reportStatus, setReportStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+
   const searchParams = tab === "phone" ? { phone: inputValue } : { cnic: inputValue };
 
   const { data, isLoading, error, isFetching } = useSearch(searchParams, {
@@ -69,6 +76,22 @@ export default function Home() {
     e.preventDefault();
     if (!inputValue.trim()) return;
     setIsSearching(true);
+  };
+
+  const submitReport = async () => {
+    if (!reportReason) return;
+    setReportStatus("sending");
+    try {
+      const res = await fetch(`${BASE}/api/report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number: inputValue, reason: reportReason, details: reportDetails }),
+      });
+      if (res.ok) { setReportStatus("done"); }
+      else { setReportStatus("error"); }
+    } catch {
+      setReportStatus("error");
+    }
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -342,6 +365,116 @@ export default function Home() {
                 ))}
               </div>
             )}
+
+            {/* Report button */}
+            <button
+              onClick={() => { setReportOpen(true); setReportStatus("idle"); setReportReason(""); setReportDetails(""); }}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ff1744]/8 border border-[#ff1744]/20 text-[#ff1744]/70 hover:text-[#ff1744] hover:border-[#ff1744]/40 hover:bg-[#ff1744]/12 text-sm transition-all"
+            >
+              <Flag className="w-3.5 h-3.5" />
+              Report this number as suspicious
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── Report Modal ── */}
+      <AnimatePresence>
+        {reportOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={(e) => { if (e.target === e.currentTarget) setReportOpen(false); }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 40 }}
+              className="glass-card rounded-2xl p-6 w-full max-w-md border-[#ff1744]/20"
+            >
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                  <Flag className="w-4 h-4 text-[#ff1744]" />
+                  Report Suspicious Number
+                </h3>
+                <button onClick={() => setReportOpen(false)} className="p-1 text-white/40 hover:text-white transition-colors">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {reportStatus === "done" ? (
+                <div className="text-center py-6">
+                  <CheckCircle2 className="w-12 h-12 text-[#10b981] mx-auto mb-3" />
+                  <p className="text-white font-bold text-lg mb-1">Report Submitted!</p>
+                  <p className="text-white/50 text-sm">Thank you. Mohsin will review it shortly.</p>
+                  <button onClick={() => setReportOpen(false)} className="mt-4 px-6 py-2.5 rounded-xl gradient-bg text-white font-bold text-sm active:scale-95 transition-all">
+                    Close
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-4">
+                    <p className="text-xs text-white/50 mb-2 uppercase font-bold tracking-wide">Number</p>
+                    <p className="text-white font-mono text-base bg-white/5 px-3 py-2 rounded-xl border border-white/10">{inputValue}</p>
+                  </div>
+
+                  <div className="mb-4">
+                    <p className="text-xs text-white/50 mb-2 uppercase font-bold tracking-wide">Reason *</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { v: "blackmail", l: "Blackmail / Extortion" },
+                        { v: "fraud",     l: "Fraud / Scam" },
+                        { v: "harassment",l: "Harassment" },
+                        { v: "impersonation", l: "Impersonation" },
+                        { v: "spam",      l: "Spam Calls" },
+                        { v: "other",     l: "Other" },
+                      ].map((opt) => (
+                        <button
+                          key={opt.v}
+                          onClick={() => setReportReason(opt.v)}
+                          className={`px-3 py-2 rounded-xl text-xs font-semibold text-left transition-all border ${
+                            reportReason === opt.v
+                              ? "bg-[#ff1744]/20 border-[#ff1744]/50 text-white"
+                              : "bg-white/[0.04] border-white/10 text-white/60 hover:border-white/25 hover:text-white"
+                          }`}
+                        >
+                          {opt.l}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mb-5">
+                    <p className="text-xs text-white/50 mb-2 uppercase font-bold tracking-wide">Details (optional)</p>
+                    <textarea
+                      value={reportDetails}
+                      onChange={(e) => setReportDetails(e.target.value)}
+                      placeholder="Describe what happened..."
+                      rows={3}
+                      className="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2.5 text-white placeholder:text-white/25 focus:outline-none focus:border-[#ff1744]/40 text-sm resize-none"
+                    />
+                  </div>
+
+                  {reportStatus === "error" && (
+                    <p className="text-[#ff1744] text-sm mb-3 text-center">Failed to submit. Please try again.</p>
+                  )}
+
+                  <button
+                    onClick={() => void submitReport()}
+                    disabled={!reportReason || reportStatus === "sending"}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ff1744]/90 hover:bg-[#ff1744] disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm active:scale-95 transition-all"
+                  >
+                    {reportStatus === "sending" ? (
+                      <><Activity className="w-4 h-4 animate-spin" /> Submitting...</>
+                    ) : (
+                      <><Send className="w-4 h-4" /> Submit Report</>
+                    )}
+                  </button>
+                </>
+              )}
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
