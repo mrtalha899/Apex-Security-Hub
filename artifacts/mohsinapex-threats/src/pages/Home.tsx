@@ -154,26 +154,33 @@ export default function Home() {
           </span>
         </motion.div>
 
-        {/* Word-by-word animated headline */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 leading-snug max-w-2xl drop-shadow-2xl">
-          {["Unmask", "Any"].map((word, i) => (
-            <motion.span key={word} custom={i} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em]">
-              {word}
-            </motion.span>
-          ))}
-          <motion.span custom={2} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em] text-[#6366f1]">Unknown</motion.span>
-          <motion.span custom={3} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.35em] text-[#8b5cf6]">Number</motion.span>
-          {["or"].map((word, i) => (
-            <motion.span key={word} custom={4 + i} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em]">
-              {word}
-            </motion.span>
-          ))}
-          <motion.span custom={5} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em] text-[#a5b4fc]">CNIC</motion.span>
-          {["in", "Seconds"].map((word, i) => (
-            <motion.span key={word} custom={6 + i} variants={wordVariants} initial="hidden" animate="visible" className="inline-block mr-[0.25em]">
-              {word}
-            </motion.span>
-          ))}
+        {/* Animated headline — grouped so mobile wraps at phrase boundaries */}
+        <h1 className="text-[1.65rem] sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 leading-tight max-w-2xl drop-shadow-2xl px-1">
+          {/* Phrase 1: "Unmask Any" */}
+          <motion.span
+            custom={0} variants={wordVariants} initial="hidden" animate="visible"
+            className="inline-block mr-[0.3em]"
+          >Unmask Any</motion.span>
+          {/* Phrase 2: "Unknown Number" — keeps these two words together */}
+          <motion.span
+            custom={1} variants={wordVariants} initial="hidden" animate="visible"
+            className="inline-block mr-[0.3em]"
+          >
+            <span className="text-[#6366f1]">Unknown</span>{" "}
+            <span className="text-[#8b5cf6]">Number</span>
+          </motion.span>
+          {/* Phrase 3: "or CNIC" */}
+          <motion.span
+            custom={2} variants={wordVariants} initial="hidden" animate="visible"
+            className="inline-block mr-[0.3em]"
+          >
+            or <span className="text-[#a5b4fc]">CNIC</span>
+          </motion.span>
+          {/* Phrase 4: "in Seconds" — keeps these together so no orphan */}
+          <motion.span
+            custom={3} variants={wordVariants} initial="hidden" animate="visible"
+            className="inline-block"
+          >in Seconds</motion.span>
         </h1>
 
         <motion.p
@@ -192,8 +199,8 @@ export default function Home() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="w-full max-w-xl"
         >
-          {/* PRO badge */}
-          <div className="flex items-center justify-between mb-4">
+          {/* PRO badge — centred on mobile */}
+          <div className="flex items-center justify-center mb-4">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card border-[#6366f1]/30 shadow-[0_0_15px_rgba(99,102,241,0.15)]">
               <Shield className="w-3.5 h-3.5 text-[#6366f1] shrink-0" />
               <span className="text-xs font-bold text-white tracking-wide whitespace-nowrap">PRO ACCESS ACTIVE</span>
