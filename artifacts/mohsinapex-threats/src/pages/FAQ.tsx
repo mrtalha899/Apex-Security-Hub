@@ -42,8 +42,8 @@ export default function FAQ() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-12"
       >
-        <div className="w-16 h-16 rounded-2xl bg-[#f97316]/10 flex items-center justify-center mx-auto mb-6 border border-[#f97316]/30 shadow-[0_0_20px_rgba(0,212,255,0.2)]">
-          <HelpCircle className="w-8 h-8 text-[#f97316]" />
+        <div className="w-16 h-16 rounded-2xl bg-[#6366f1]/10 flex items-center justify-center mx-auto mb-6 border border-[#6366f1]/30 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+          <HelpCircle className="w-8 h-8 text-[#6366f1]" />
         </div>
         <h1 className="text-4xl font-bold text-white mb-4">Frequently Asked Questions</h1>
         <p className="text-white/60">Everything you need to know about the platform and how it works.</p>
@@ -75,15 +75,15 @@ export default function FAQ() {
         transition={{ delay: 0.4 }}
         className="mt-12 text-center"
       >
-        <div className="inline-flex flex-col items-center p-6 glass-card rounded-2xl border-[#a78bfa]/30">
-          <MessageSquare className="w-8 h-8 text-[#a78bfa] mb-3" />
+        <div className="inline-flex flex-col items-center p-6 glass-card rounded-2xl border-[#8b5cf6]/30">
+          <MessageSquare className="w-8 h-8 text-[#8b5cf6] mb-3" />
           <h3 className="text-lg font-bold text-white mb-2">Still have questions?</h3>
           <p className="text-white/50 text-sm mb-4">I'm available to help with specific inquiries.</p>
           <a 
             href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E" 
             target="_blank" 
             rel="noreferrer"
-            className="px-6 py-2 rounded-xl gradient-bg text-white font-medium text-sm transition-all hover:scale-105"
+            className="px-6 py-2 rounded-xl apple-gradient text-white font-medium text-sm transition-all hover:scale-105"
           >
             Ask on WhatsApp
           </a>
