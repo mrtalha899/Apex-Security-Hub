@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Shield, Trash2, RefreshCw, Lock, Flag, Phone, Calendar, AlertCircle } from "lucide-react";
+import { Shield, Trash2, RefreshCw, Lock, Flag, Phone, Calendar, AlertCircle, MessageCircle, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface Report {
@@ -10,6 +10,13 @@ interface Report {
   timestamp: string;
 }
 
+interface Feedback {
+  id: string;
+  name: string;
+  message: string;
+  timestamp: string;
+}
+
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 const ADMIN_KEY = "mohsin@admin2026";
 
@@ -17,7 +24,10 @@ export default function Admin() {
   const [password, setPassword] = useState("");
   const [authed, setAuthed] = useState(false);
   const [error, setError] = useState("");
+  const [tab, setTab] = useState<"reports" | "feedback">("reports");
+
   const [reports, setReports] = useState<Report[]>([]);
+  const [feedback, setFeedback] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState("");
 
@@ -26,21 +36,26 @@ export default function Admin() {
     if (password === ADMIN_KEY) {
       setAuthed(true);
       setError("");
-      fetchReports();
+      fetchAll();
     } else {
       setError("Wrong password.");
     }
   };
 
-  const fetchReports = async () => {
+  const fetchAll = async () => {
     setLoading(true);
     setFetchError("");
     try {
-      const res = await fetch(`${BASE}/api/admin/reports?key=${encodeURIComponent(ADMIN_KEY)}`);
-      const data = await res.json() as { reports: Report[]; total: number };
-      setReports(data.reports ?? []);
+      const [rRes, fRes] = await Promise.all([
+        fetch(`${BASE}/api/admin/reports?key=${encodeURIComponent(ADMIN_KEY)}`),
+        fetch(`${BASE}/api/admin/feedback?key=${encodeURIComponent(ADMIN_KEY)}`),
+      ]);
+      const rData = await rRes.json() as { reports: Report[]; total: number };
+      const fData = await fRes.json() as { feedback: Feedback[]; total: number };
+      setReports(rData.reports ?? []);
+      setFeedback(fData.feedback ?? []);
     } catch {
-      setFetchError("Failed to load reports.");
+      setFetchError("Failed to load data.");
     } finally {
       setLoading(false);
     }
@@ -49,6 +64,11 @@ export default function Admin() {
   const deleteReport = async (id: string) => {
     await fetch(`${BASE}/api/admin/reports/${id}?key=${encodeURIComponent(ADMIN_KEY)}`, { method: "DELETE" });
     setReports((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const deleteFeedback = async (id: string) => {
+    await fetch(`${BASE}/api/admin/feedback/${id}?key=${encodeURIComponent(ADMIN_KEY)}`, { method: "DELETE" });
+    setFeedback((prev) => prev.filter((f) => f.id !== id));
   };
 
   const REASONS: Record<string, string> = {
@@ -73,7 +93,7 @@ export default function Admin() {
               <Lock className="w-6 h-6 text-[#f0b429]" />
             </div>
             <h1 className="text-2xl font-bold text-white">Admin Access</h1>
-            <p className="text-white/50 text-sm mt-1">Flagged numbers dashboard</p>
+            <p className="text-white/50 text-sm mt-1">Reports & feedback dashboard</p>
           </div>
 
           <form onSubmit={login} className="space-y-4">
@@ -102,18 +122,52 @@ export default function Admin() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Flag className="w-6 h-6 text-[#f0b429]" />
-            Flagged Numbers
+            <Shield className="w-6 h-6 text-[#f0b429]" />
+            Admin Dashboard
           </h1>
-          <p className="text-white/50 text-sm mt-0.5">{reports.length} report{reports.length !== 1 ? "s" : ""} total</p>
+          <p className="text-white/50 text-sm mt-0.5">
+            {reports.length} report{reports.length !== 1 ? "s" : ""} · {feedback.length} message{feedback.length !== 1 ? "s" : ""}
+          </p>
         </div>
         <button
-          onClick={fetchReports}
+          onClick={fetchAll}
           disabled={loading}
           className="flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-white/70 hover:text-white text-sm transition-colors"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
           Refresh
+        </button>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex gap-2 mb-6">
+        <button
+          onClick={() => setTab("reports")}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+            tab === "reports"
+              ? "bg-[#f0b429]/15 border border-[#f0b429]/40 text-[#f0b429]"
+              : "glass-card text-white/50 hover:text-white"
+          }`}
+        >
+          <Flag className="w-4 h-4" />
+          Flagged Numbers
+          {reports.length > 0 && (
+            <span className="px-1.5 py-0.5 rounded-full bg-[#f0b429]/20 text-[#f0b429] text-xs">{reports.length}</span>
+          )}
+        </button>
+        <button
+          onClick={() => setTab("feedback")}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
+            tab === "feedback"
+              ? "bg-[#00e676]/15 border border-[#00e676]/40 text-[#00e676]"
+              : "glass-card text-white/50 hover:text-white"
+          }`}
+        >
+          <MessageCircle className="w-4 h-4" />
+          Messages
+          {feedback.length > 0 && (
+            <span className="px-1.5 py-0.5 rounded-full bg-[#00e676]/20 text-[#00e676] text-xs">{feedback.length}</span>
+          )}
         </button>
       </div>
 
@@ -124,59 +178,92 @@ export default function Admin() {
         </div>
       )}
 
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {loading ? (
           <div className="text-center py-16 text-white/40">Loading...</div>
-        ) : reports.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-16"
-          >
-            <Shield className="w-12 h-12 text-white/20 mx-auto mb-3" />
-            <p className="text-white/40">No reports yet.</p>
+        ) : tab === "reports" ? (
+          reports.length === 0 ? (
+            <motion.div key="no-reports" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-16">
+              <Shield className="w-12 h-12 text-white/20 mx-auto mb-3" />
+              <p className="text-white/40">No reports yet.</p>
+            </motion.div>
+          ) : (
+            <motion.div key="reports-list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
+              {reports.map((r) => (
+                <motion.div
+                  key={r.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  className="glass-card rounded-2xl p-4 border-l-4 border-l-[#f0b429]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 mb-1 flex-wrap">
+                        <Phone className="w-4 h-4 text-[#f0b429] shrink-0" />
+                        <span className="text-white font-mono font-bold text-base">{r.number}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#f0b429]/10 border border-[#f0b429]/30 text-[#f0b429] text-xs font-semibold">
+                          {REASONS[r.reason] ?? r.reason}
+                        </span>
+                      </div>
+                      {r.details && (
+                        <p className="text-white/60 text-sm mb-2 leading-relaxed">{r.details}</p>
+                      )}
+                      <div className="flex items-center gap-1 text-white/30 text-xs">
+                        <Calendar className="w-3 h-3" />
+                        {new Date(r.timestamp).toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" })}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => void deleteReport(r.id)}
+                      className="shrink-0 p-2 rounded-xl bg-[#ff1744]/10 hover:bg-[#ff1744]/25 text-[#ff1744]/60 hover:text-[#ff1744] transition-all"
+                      title="Delete report"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          )
+        ) : feedback.length === 0 ? (
+          <motion.div key="no-feedback" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-16">
+            <MessageCircle className="w-12 h-12 text-white/20 mx-auto mb-3" />
+            <p className="text-white/40">No messages yet.</p>
           </motion.div>
         ) : (
-          <div className="space-y-3">
-            {reports.map((r) => (
+          <motion.div key="feedback-list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
+            {feedback.map((f) => (
               <motion.div
-                key={r.id}
+                key={f.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="glass-card rounded-2xl p-4 border-l-4 border-l-[#f0b429]"
+                className="glass-card rounded-2xl p-4 border-l-4 border-l-[#00e676]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <Phone className="w-4 h-4 text-[#f0b429] shrink-0" />
-                      <span className="text-white font-mono font-bold text-base">{r.number}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#f0b429]/10 border border-[#f0b429]/30 text-[#f0b429] text-xs font-semibold">
-                        {REASONS[r.reason] ?? r.reason}
-                      </span>
+                    <div className="flex items-center gap-2 mb-2">
+                      <User className="w-4 h-4 text-[#00e676] shrink-0" />
+                      <span className="text-white font-semibold text-sm">{f.name}</span>
                     </div>
-                    {r.details && (
-                      <p className="text-white/60 text-sm mb-2 leading-relaxed">{r.details}</p>
-                    )}
+                    <p className="text-white/70 text-sm leading-relaxed mb-2">{f.message}</p>
                     <div className="flex items-center gap-1 text-white/30 text-xs">
                       <Calendar className="w-3 h-3" />
-                      {new Date(r.timestamp).toLocaleString("en-PK", {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                      })}
+                      {new Date(f.timestamp).toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" })}
                     </div>
                   </div>
                   <button
-                    onClick={() => void deleteReport(r.id)}
+                    onClick={() => void deleteFeedback(f.id)}
                     className="shrink-0 p-2 rounded-xl bg-[#ff1744]/10 hover:bg-[#ff1744]/25 text-[#ff1744]/60 hover:text-[#ff1744] transition-all"
-                    title="Delete report"
+                    title="Delete message"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

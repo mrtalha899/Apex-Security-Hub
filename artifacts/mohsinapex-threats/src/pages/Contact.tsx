@@ -1,15 +1,36 @@
 import { useState } from "react";
-import { Mail, MessageSquare, Clock, Send, CheckCircle2 } from "lucide-react";
+import { MessageSquare, Clock, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
-export default function Contact() {
-  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-  const handleSubmit = (e: React.FormEvent) => {
+export default function Contact() {
+  const [formState, setFormState] = useState({ name: "", message: "" });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate submission
-    setTimeout(() => setIsSubmitted(true), 800);
+    setIsLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`${BASE}/api/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+      const data = await res.json() as { success: boolean; error?: string };
+      if (data.success) {
+        setIsSubmitted(true);
+      } else {
+        setError(data.error ?? "Something went wrong.");
+      }
+    } catch {
+      setError("Failed to send. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -44,9 +65,9 @@ export default function Contact() {
               <div className="w-14 h-14 rounded-2xl bg-[#00e676]/20 flex items-center justify-center mb-6">
                 <MessageSquare className="w-7 h-7 text-[#00e676]" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-2">Direct WhatsApp</h3>
-              <p className="text-white/60 mb-6 text-sm">The fastest way to reach me for urgent citizen safety matters.</p>
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00e676]/15 border border-[#00e676]/30 text-[#00e676] font-semibold text-sm">Join WhatsApp Channel →</div>
+              <h3 className="text-2xl font-bold text-white mb-2">WhatsApp Channel</h3>
+              <p className="text-white/60 mb-6 text-sm">Follow the channel for urgent citizen safety updates and announcements.</p>
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00e676]/15 border border-[#00e676]/30 text-[#00e676] font-semibold text-sm">Join Channel →</div>
             </div>
           </a>
 
@@ -84,7 +105,7 @@ export default function Contact() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#10b981]/10 blur-[100px] pointer-events-none" />
             
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-              <Mail className="w-6 h-6 text-[#10b981]" /> Send a Secure Message
+              <MessageCircle className="w-6 h-6 text-[#10b981]" /> Send a Message
             </h2>
 
             {isSubmitted ? (
@@ -96,10 +117,10 @@ export default function Contact() {
                 <div className="w-16 h-16 rounded-full bg-[#00e676]/20 flex items-center justify-center mb-4">
                   <CheckCircle2 className="w-8 h-8 text-[#00e676]" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">Message Sent Securely</h3>
-                <p className="text-white/60">Thank you for reaching out. I will respond to your provided email address shortly.</p>
+                <h3 className="text-2xl font-bold text-white mb-2">Message Received!</h3>
+                <p className="text-white/60">Thank you for reaching out. Your message has been delivered.</p>
                 <button 
-                  onClick={() => setIsSubmitted(false)}
+                  onClick={() => { setIsSubmitted(false); setFormState({ name: "", message: "" }); }}
                   className="mt-6 text-sm text-[#f0b429] hover:underline"
                 >
                   Send another message
@@ -107,46 +128,35 @@ export default function Contact() {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-white/70 pl-1">Full Name</label>
-                    <input 
-                      required
-                      type="text" 
-                      value={formState.name}
-                      onChange={e => setFormState({...formState, name: e.target.value})}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all"
-                      placeholder="Jane Doe"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-white/70 pl-1">Email Address</label>
-                    <input 
-                      required
-                      type="email" 
-                      value={formState.email}
-                      onChange={e => setFormState({...formState, email: e.target.value})}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all"
-                      placeholder="secure@example.com"
-                    />
-                  </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/70 pl-1">Your Name</label>
+                  <input 
+                    required
+                    type="text" 
+                    value={formState.name}
+                    onChange={e => setFormState({...formState, name: e.target.value})}
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all"
+                    placeholder="Your name"
+                  />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/70 pl-1">Message</label>
+                  <label className="text-sm font-medium text-white/70 pl-1">Message / Feedback</label>
                   <textarea 
                     required
-                    rows={5}
+                    rows={6}
                     value={formState.message}
                     onChange={e => setFormState({...formState, message: e.target.value})}
                     className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all resize-none"
-                    placeholder="Describe your situation or inquiry securely..."
+                    placeholder="Write your message, feedback, or inquiry here..."
                   />
                 </div>
+                {error && <p className="text-[#ff1744] text-sm">{error}</p>}
                 <button 
                   type="submit"
-                  className="w-full py-4 rounded-xl gradient-bg text-white font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(123,47,252,0.4)] transition-all group"
+                  disabled={isLoading}
+                  className="w-full py-4 rounded-xl gradient-bg text-white font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(123,47,252,0.4)] transition-all group disabled:opacity-60"
                 >
-                  Transmit Encrypted Message <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  {isLoading ? "Sending..." : <><Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /> Send Message</>}
                 </button>
               </form>
             )}

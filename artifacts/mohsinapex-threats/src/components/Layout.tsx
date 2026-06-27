@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Shield, Menu, X, ChevronRight, Github, Mail } from "lucide-react";
+import { Shield, Menu, X, ChevronRight, Github, Send, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [fbName, setFbName] = useState("");
+  const [fbMsg, setFbMsg] = useState("");
+  const [fbState, setFbState] = useState<"idle" | "sending" | "done">("idle");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -182,14 +187,59 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <span className="group-hover:text-[#00e676] transition-colors">WhatsApp Channel</span>
                 </a>
 
-                {/* Email */}
-                <a
-                  href="mailto:talkmohsin.pk@gmail.com"
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#f0b429]/8 border border-[#f0b429]/20 text-white hover:bg-[#f0b429]/15 hover:border-[#f0b429]/40 transition-all text-sm group"
-                >
-                  <Mail className="w-4 h-4 text-[#f0b429] shrink-0" />
-                  <span className="group-hover:text-[#f0b429] transition-colors truncate">talkmohsin.pk@gmail.com</span>
-                </a>
+                {/* Feedback widget */}
+                {fbState === "done" ? (
+                  <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#00e676]/10 border border-[#00e676]/30 text-[#00e676] text-sm">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>Message sent!</span>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!fbName.trim() || !fbMsg.trim()) return;
+                      setFbState("sending");
+                      try {
+                        await fetch(`${BASE}/api/feedback`, {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ name: fbName, message: fbMsg }),
+                        });
+                        setFbState("done");
+                        setFbName(""); setFbMsg("");
+                      } catch {
+                        setFbState("idle");
+                      }
+                    }}
+                    className="rounded-xl bg-white/[0.04] border border-white/10 p-3 space-y-2"
+                  >
+                    <p className="text-xs text-white/50 font-medium">Send a message / feedback</p>
+                    <input
+                      required
+                      type="text"
+                      value={fbName}
+                      onChange={e => setFbName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-white/30 placeholder:text-white/30"
+                    />
+                    <textarea
+                      required
+                      rows={2}
+                      value={fbMsg}
+                      onChange={e => setFbMsg(e.target.value)}
+                      placeholder="Your message..."
+                      className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-white text-xs focus:outline-none focus:border-white/30 placeholder:text-white/30 resize-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={fbState === "sending"}
+                      className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#f0b429]/15 border border-[#f0b429]/30 text-[#f0b429] text-xs font-semibold hover:bg-[#f0b429]/25 transition-all disabled:opacity-50"
+                    >
+                      <Send className="w-3 h-3" />
+                      {fbState === "sending" ? "Sending…" : "Send"}
+                    </button>
+                  </form>
+                )}
 
                 {/* GitHub */}
                 <a
