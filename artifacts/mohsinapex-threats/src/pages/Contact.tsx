@@ -34,7 +34,7 @@ export default function Contact() {
           className="lg:col-span-2 space-y-6"
         >
           <a 
-            href="https://wa.me/923254834280" 
+            href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E" 
             target="_blank" 
             rel="noreferrer"
             className="block relative p-[1px] rounded-3xl overflow-hidden group"

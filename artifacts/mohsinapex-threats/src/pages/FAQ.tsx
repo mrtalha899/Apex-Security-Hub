@@ -80,7 +80,7 @@ export default function FAQ() {
           <h3 className="text-lg font-bold text-white mb-2">Still have questions?</h3>
           <p className="text-white/50 text-sm mb-4">I'm available to help with specific inquiries.</p>
           <a 
-            href="https://wa.me/923254834280" 
+            href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E" 
             target="_blank" 
             rel="noreferrer"
             className="px-6 py-2 rounded-xl gradient-bg text-white font-medium text-sm transition-all hover:scale-105"

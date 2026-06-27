@@ -538,7 +538,7 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-2 pt-1">
                   <a
-                    href="https://wa.me/923254834280"
+                    href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E"
                     target="_blank"
                     rel="noreferrer"
                     className="flex-1 w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#006633] hover:bg-[#008844] active:scale-95 transition-all text-white font-bold text-sm shadow-[0_0_16px_rgba(0,102,51,0.3)]"

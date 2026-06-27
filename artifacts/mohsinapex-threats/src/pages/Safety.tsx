@@ -113,7 +113,7 @@ export default function Safety() {
               Facing active harassment, blackmail, or digital threats? Reach out directly — completely confidential.
             </p>
             <a
-              href="https://wa.me/923254834280"
+              href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E"
               target="_blank"
               rel="noreferrer"
               className="w-full px-6 py-3.5 rounded-xl bg-[#006633] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#008844] active:scale-95 transition-all text-sm shadow-[0_0_16px_rgba(0,102,51,0.35)]"

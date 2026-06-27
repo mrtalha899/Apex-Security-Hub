@@ -171,7 +171,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="space-y-2">
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/923254834280"
+                  href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#006633]/15 border border-[#006633]/35 text-white hover:bg-[#006633]/30 hover:border-[#006633]/60 transition-all text-sm font-medium group"
