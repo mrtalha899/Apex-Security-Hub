@@ -63,7 +63,7 @@ router.get("/search", async (req, res) => {
     if (response.status === 404) {
       res.status(404).json({
         success: false,
-        error: "No record found. SIM may be post-2022 or inactive.",
+        error: "No data found for this entry. Our database covers SIM registrations and CNICs up to 2022. Numbers registered after 2022 or completely inactive SIMs may not appear in results.",
       });
       return;
     }
