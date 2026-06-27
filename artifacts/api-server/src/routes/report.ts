@@ -25,14 +25,18 @@ interface Report {
   number: string;
   reason: string;
   details: string;
+  reporterName: string;
+  reporterPhone: string;
   timestamp: string;
 }
 
 router.post("/report", (req, res) => {
-  const { number, reason, details } = req.body as {
+  const { number, reason, details, reporterName, reporterPhone } = req.body as {
     number?: string;
     reason?: string;
     details?: string;
+    reporterName?: string;
+    reporterPhone?: string;
   };
 
   if (!number || !reason) {
@@ -46,6 +50,8 @@ router.post("/report", (req, res) => {
     number: String(number).trim(),
     reason: String(reason).trim(),
     details: String(details ?? "").trim(),
+    reporterName: String(reporterName ?? "").trim().slice(0, 100),
+    reporterPhone: String(reporterPhone ?? "").trim().slice(0, 20),
     timestamp: new Date().toISOString(),
   };
 

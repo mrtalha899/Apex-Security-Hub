@@ -7,6 +7,8 @@ interface Report {
   number: string;
   reason: string;
   details: string;
+  reporterName: string;
+  reporterPhone: string;
   timestamp: string;
 }
 
@@ -208,6 +210,16 @@ export default function Admin() {
                       </div>
                       {r.details && (
                         <p className="text-white/60 text-sm mb-2 leading-relaxed">{r.details}</p>
+                      )}
+                      {(r.reporterName || r.reporterPhone) && (
+                        <div className="flex items-center gap-3 mb-2 text-xs text-white/50 bg-white/[0.03] border border-white/8 rounded-lg px-2.5 py-1.5">
+                          {r.reporterName && (
+                            <span className="flex items-center gap-1"><User className="w-3 h-3" /> {r.reporterName}</span>
+                          )}
+                          {r.reporterPhone && (
+                            <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {r.reporterPhone}</span>
+                          )}
+                        </div>
                       )}
                       <div className="flex items-center gap-1 text-white/30 text-xs">
                         <Calendar className="w-3 h-3" />

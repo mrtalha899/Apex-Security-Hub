@@ -60,6 +60,8 @@ export default function Home() {
   const [reportOpen, setReportOpen] = useState(false);
   const [reportReason, setReportReason] = useState("");
   const [reportDetails, setReportDetails] = useState("");
+  const [reporterName, setReporterName] = useState("");
+  const [reporterPhone, setReporterPhone] = useState("");
   const [reportStatus, setReportStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   const searchParams = tab === "phone" ? { phone: inputValue } : { cnic: inputValue };
@@ -79,13 +81,13 @@ export default function Home() {
   };
 
   const submitReport = async () => {
-    if (!reportReason) return;
+    if (!reportReason || !reporterName.trim()) return;
     setReportStatus("sending");
     try {
       const res = await fetch(`${BASE}/api/report`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ number: inputValue, reason: reportReason, details: reportDetails }),
+        body: JSON.stringify({ number: inputValue, reason: reportReason, details: reportDetails, reporterName: reporterName.trim(), reporterPhone: reporterPhone.trim() }),
       });
       if (res.ok) { setReportStatus("done"); }
       else { setReportStatus("error"); }
@@ -368,7 +370,7 @@ export default function Home() {
 
             {/* Report button */}
             <button
-              onClick={() => { setReportOpen(true); setReportStatus("idle"); setReportReason(""); setReportDetails(""); }}
+              onClick={() => { setReportOpen(true); setReportStatus("idle"); setReportReason(""); setReportDetails(""); setReporterName(""); setReporterPhone(""); }}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ff1744]/8 border border-[#ff1744]/20 text-[#ff1744]/70 hover:text-[#ff1744] hover:border-[#ff1744]/40 hover:bg-[#ff1744]/12 text-sm transition-all"
             >
               <Flag className="w-3.5 h-3.5" />
@@ -420,6 +422,29 @@ export default function Home() {
                     <p className="text-white font-mono text-base bg-white/5 px-3 py-2 rounded-xl border border-white/10">{inputValue}</p>
                   </div>
 
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    <div>
+                      <p className="text-xs text-white/50 mb-2 uppercase font-bold tracking-wide">Your Name *</p>
+                      <input
+                        type="text"
+                        value={reporterName}
+                        onChange={(e) => setReporterName(e.target.value)}
+                        placeholder="Your name"
+                        className="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2.5 text-white placeholder:text-white/25 focus:outline-none focus:border-[#ff1744]/40 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <p className="text-xs text-white/50 mb-2 uppercase font-bold tracking-wide">Your Number <span className="normal-case text-white/30">(optional)</span></p>
+                      <input
+                        type="tel"
+                        value={reporterPhone}
+                        onChange={(e) => setReporterPhone(e.target.value)}
+                        placeholder="03XX-XXXXXXX"
+                        className="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2.5 text-white placeholder:text-white/25 focus:outline-none focus:border-[#ff1744]/40 text-sm"
+                      />
+                    </div>
+                  </div>
+
                   <div className="mb-4">
                     <p className="text-xs text-white/50 mb-2 uppercase font-bold tracking-wide">Reason *</p>
                     <div className="grid grid-cols-2 gap-2">
@@ -463,7 +488,7 @@ export default function Home() {
 
                   <button
                     onClick={() => void submitReport()}
-                    disabled={!reportReason || reportStatus === "sending"}
+                    disabled={!reportReason || !reporterName.trim() || reportStatus === "sending"}
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#ff1744]/90 hover:bg-[#ff1744] disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm active:scale-95 transition-all"
                   >
                     {reportStatus === "sending" ? (
