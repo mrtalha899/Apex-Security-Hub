@@ -61,39 +61,39 @@
 }
 
 :root {
-  /* Deep space — near-black with a hint of indigo */
-  --background: 240 20% 3%;
+  /* Deep space — near-black with a teal undertone */
+  --background: 210 60% 4%;
   --foreground: 0 0% 98%;
 
-  --card: 245 20% 5%;
+  --card: 205 50% 6%;
   --card-foreground: 0 0% 98%;
   --card-border: 0 0% 100% / 0.08;
 
-  --popover: 245 20% 5%;
+  --popover: 205 50% 6%;
   --popover-foreground: 0 0% 98%;
   --popover-border: 0 0% 100% / 0.08;
 
-  /* Apple indigo/blue as primary */
-  --primary: 238 85% 67%;    /* #6366f1 indigo */
-  --primary-foreground: 0 0% 100%;
+  /* Electric cyan as primary */
+  --primary: 190 92% 53%;    /* #22d3ee cyan */
+  --primary-foreground: 210 60% 4%;
 
-  /* Soft violet as secondary */
-  --secondary: 263 75% 64%;  /* #8b5cf6 violet */
+  /* Sky blue as secondary */
+  --secondary: 200 89% 48%;  /* #0ea5e9 sky */
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 240 15% 9%;
-  --muted-foreground: 240 10% 55%;
+  --muted: 205 40% 9%;
+  --muted-foreground: 200 15% 55%;
 
-  /* Soft lavender for accents */
-  --accent: 226 100% 82%;    /* #a5b4fc soft lavender */
-  --accent-foreground: 240 20% 6%;
+  /* Light cyan for accents */
+  --accent: 186 90% 70%;     /* #67e8f9 light cyan */
+  --accent-foreground: 210 60% 4%;
 
   --destructive: 348 100% 55%;
   --destructive-foreground: 0 0% 100%;
 
   --border: 0 0% 100% / 0.09;
   --input: 0 0% 100% / 0.09;
-  --ring: 238 85% 67%;
+  --ring: 190 92% 53%;
 
   --radius: 0.875rem;
 }
@@ -147,7 +147,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     inset 0 -1px 0 rgba(0, 0, 0, 0.20),
     0 8px 32px rgba(0, 0, 0, 0.4),
-    0 0 0 0 rgba(99, 102, 241, 0);
+    0 0 0 0 rgba(34, 211, 238, 0);
   transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -158,7 +158,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.30),
     inset 0 -1px 0 rgba(0, 0, 0, 0.15),
     0 12px 40px rgba(0, 0, 0, 0.45),
-    0 0 30px rgba(99, 102, 241, 0.15);
+    0 0 30px rgba(34, 211, 238, 0.15);
   transform: translateY(-1px);
 }
 
@@ -172,7 +172,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -1px 0 rgba(0, 0, 0, 0.15),
     0 20px 60px rgba(0, 0, 0, 0.5),
-    0 0 40px rgba(99, 102, 241, 0.12);
+    0 0 40px rgba(34, 211, 238, 0.12);
 }
 
 /* Input fields — thin, frosted */
@@ -187,10 +187,10 @@
 
 .glass-input:focus {
   background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(99, 102, 241, 0.55);
+  border-color: rgba(34, 211, 238, 0.55);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 0 0 3px rgba(99, 102, 241, 0.18);
+    0 0 0 3px rgba(34, 211, 238, 0.18);
   outline: none;
 }
 
@@ -201,7 +201,7 @@
 
 /* Apple-style gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 45%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 45%, #0ea5e9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -210,7 +210,7 @@
 
 /* Button gradient background */
 .apple-gradient {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9);
 }
 
 /* Animated gradient border */
@@ -225,7 +225,7 @@
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6, #a5b4fc, #6366f1);
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9, #67e8f9, #22d3ee);
   background-size: 300% 300%;
   animation: gradientShift 4s ease infinite;
   opacity: 0.7;
@@ -383,19 +383,19 @@
   font-size: 0.875rem;
   letter-spacing: 0.01em;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9);
   color: #fff;
   border: none;
   box-shadow:
-    0 0 0 1px rgba(99,102,241,0.5),
-    0 4px 16px rgba(99,102,241,0.35),
+    0 0 0 1px rgba(34,211,238,0.5),
+    0 4px 16px rgba(34,211,238,0.35),
     inset 0 1px 0 rgba(255,255,255,0.25);
 }
 .apple-btn:hover {
   transform: scale(1.03) translateY(-1px);
   box-shadow:
-    0 0 0 1px rgba(99,102,241,0.7),
-    0 8px 24px rgba(99,102,241,0.45),
+    0 0 0 1px rgba(34,211,238,0.7),
+    0 8px 24px rgba(34,211,238,0.45),
     inset 0 1px 0 rgba(255,255,255,0.30);
 }
 .apple-btn:active { transform: scale(0.97); }

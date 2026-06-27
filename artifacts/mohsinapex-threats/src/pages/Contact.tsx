@@ -60,21 +60,21 @@ export default function Contact() {
             rel="noreferrer"
             className="block relative p-[1px] rounded-3xl overflow-hidden group"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#a5b4fc] to-[#1e1b4b] opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="glass-card bg-[#06060f]/95 rounded-3xl p-8 relative z-10 h-full border-none">
-              <div className="w-14 h-14 rounded-2xl bg-[#a5b4fc]/20 flex items-center justify-center mb-6">
-                <MessageSquare className="w-7 h-7 text-[#a5b4fc]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#67e8f9] to-[#0c1929] opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="glass-card bg-[#030a0f]/95 rounded-3xl p-8 relative z-10 h-full border-none">
+              <div className="w-14 h-14 rounded-2xl bg-[#67e8f9]/20 flex items-center justify-center mb-6">
+                <MessageSquare className="w-7 h-7 text-[#67e8f9]" />
               </div>
               <h3 className="text-2xl font-bold text-white mb-2">WhatsApp Channel</h3>
               <p className="text-white/60 mb-6 text-sm">Follow the channel for urgent citizen safety updates and announcements.</p>
-              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#a5b4fc]/15 border border-[#a5b4fc]/30 text-[#a5b4fc] font-semibold text-sm">Join Channel →</div>
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#67e8f9]/15 border border-[#67e8f9]/30 text-[#67e8f9] font-semibold text-sm">Join Channel →</div>
             </div>
           </a>
 
           <div className="glass-card rounded-3xl p-8">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-[#6366f1]/10 flex items-center justify-center shrink-0">
-                <Clock className="w-6 h-6 text-[#6366f1]" />
+              <div className="w-12 h-12 rounded-xl bg-[#22d3ee]/10 flex items-center justify-center shrink-0">
+                <Clock className="w-6 h-6 text-[#22d3ee]" />
               </div>
               <div>
                 <h4 className="font-bold text-white">Operating Hours</h4>
@@ -84,7 +84,7 @@ export default function Contact() {
             <div className="space-y-2 border-t border-white/10 pt-4">
               <div className="flex justify-between text-sm">
                 <span className="text-white/60">Urgent Safety Issues</span>
-                <span className="text-[#a5b4fc] font-medium">24/7</span>
+                <span className="text-[#67e8f9] font-medium">24/7</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-white/60">General Inquiries</span>
@@ -102,10 +102,10 @@ export default function Contact() {
           className="lg:col-span-3"
         >
           <div className="glass-card rounded-3xl p-8 md:p-10 h-full relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#8b5cf6]/10 blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#0ea5e9]/10 blur-[100px] pointer-events-none" />
             
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-              <MessageCircle className="w-6 h-6 text-[#8b5cf6]" /> Send a Message
+              <MessageCircle className="w-6 h-6 text-[#0ea5e9]" /> Send a Message
             </h2>
 
             {isSubmitted ? (
@@ -114,14 +114,14 @@ export default function Contact() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="h-64 flex flex-col items-center justify-center text-center"
               >
-                <div className="w-16 h-16 rounded-full bg-[#a5b4fc]/20 flex items-center justify-center mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-[#a5b4fc]" />
+                <div className="w-16 h-16 rounded-full bg-[#67e8f9]/20 flex items-center justify-center mb-4">
+                  <CheckCircle2 className="w-8 h-8 text-[#67e8f9]" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-2">Message Received!</h3>
                 <p className="text-white/60">Thank you for reaching out. Your message has been delivered.</p>
                 <button 
                   onClick={() => { setIsSubmitted(false); setFormState({ name: "", message: "" }); }}
-                  className="mt-6 text-sm text-[#6366f1] hover:underline"
+                  className="mt-6 text-sm text-[#22d3ee] hover:underline"
                 >
                   Send another message
                 </button>
@@ -135,7 +135,7 @@ export default function Contact() {
                     type="text" 
                     value={formState.name}
                     onChange={e => setFormState({...formState, name: e.target.value})}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#6366f1]/50 focus:ring-1 focus:ring-[#6366f1]/50 transition-all"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#22d3ee]/50 focus:ring-1 focus:ring-[#22d3ee]/50 transition-all"
                     placeholder="Your name"
                   />
                 </div>
@@ -146,7 +146,7 @@ export default function Contact() {
                     rows={6}
                     value={formState.message}
                     onChange={e => setFormState({...formState, message: e.target.value})}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#6366f1]/50 focus:ring-1 focus:ring-[#6366f1]/50 transition-all resize-none"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#22d3ee]/50 focus:ring-1 focus:ring-[#22d3ee]/50 transition-all resize-none"
                     placeholder="Write your message, feedback, or inquiry here..."
                   />
                 </div>
@@ -154,7 +154,7 @@ export default function Contact() {
                 <button 
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-4 rounded-xl apple-gradient text-white font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-all group disabled:opacity-60"
+                  className="w-full py-4 rounded-xl apple-gradient text-white font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(14,165,233,0.4)] transition-all group disabled:opacity-60"
                 >
                   {isLoading ? "Sending..." : <><Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /> Send Message</>}
                 </button>

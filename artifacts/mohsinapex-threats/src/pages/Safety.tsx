@@ -18,16 +18,16 @@ export default function Safety() {
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          className="w-12 h-12 rounded-full bg-[#a5b4fc]/20 flex items-center justify-center mx-auto mb-3 border border-[#a5b4fc]/40 shadow-[0_0_16px_rgba(0,230,118,0.2)]"
+          className="w-12 h-12 rounded-full bg-[#67e8f9]/20 flex items-center justify-center mx-auto mb-3 border border-[#67e8f9]/40 shadow-[0_0_16px_rgba(0,230,118,0.2)]"
         >
-          <Shield className="w-6 h-6 text-[#a5b4fc]" />
+          <Shield className="w-6 h-6 text-[#67e8f9]" />
         </motion.div>
         <motion.h1
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-3xl sm:text-4xl font-bold text-white mb-2"
         >
-          Stay Safe Online – <span className="text-[#6366f1]">Know Your Rights</span>
+          Stay Safe Online – <span className="text-[#22d3ee]">Know Your Rights</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 14 }}
@@ -49,9 +49,9 @@ export default function Safety() {
       >
         {[
           { icon: AlertOctagon, title: "Blackmail & Extortion", desc: "Threats to release private content unless demands are met.", color: "#ff1744" },
-          { icon: EyeOff,       title: "Harassment & Stalking", desc: "Repeated unwanted messages, calls, or tracking online.", color: "#8b5cf6" },
-          { icon: Scale,        title: "Impersonation & Fraud", desc: "Fake profiles using your identity to scam others.", color: "#6366f1" },
-          { icon: Smartphone,   title: "Cyberbullying",         desc: "Coordinated campaigns to humiliate or damage reputation.", color: "#a5b4fc" },
+          { icon: EyeOff,       title: "Harassment & Stalking", desc: "Repeated unwanted messages, calls, or tracking online.", color: "#0ea5e9" },
+          { icon: Scale,        title: "Impersonation & Fraud", desc: "Fake profiles using your identity to scam others.", color: "#22d3ee" },
+          { icon: Smartphone,   title: "Cyberbullying",         desc: "Coordinated campaigns to humiliate or damage reputation.", color: "#67e8f9" },
         ].map((threat, i) => (
           <motion.div key={i} variants={itemVariants} className="glass-card p-4 rounded-xl flex items-start gap-3">
             <div className="p-2.5 rounded-xl bg-white/5 shrink-0" style={{ color: threat.color, border: `1px solid ${threat.color}40` }}>
@@ -83,8 +83,8 @@ export default function Safety() {
               viewport={{ once: true }}
               className="glass-card rounded-xl p-4 flex gap-4 items-start relative overflow-hidden group"
             >
-              <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#6366f1] to-[#8b5cf6]" />
-              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/20 font-bold text-lg text-[#6366f1] group-hover:scale-110 transition-transform">
+              <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#22d3ee] to-[#0ea5e9]" />
+              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/20 font-bold text-lg text-[#22d3ee] group-hover:scale-110 transition-transform">
                 {action.step}
               </div>
               <div>
@@ -104,7 +104,7 @@ export default function Safety() {
           viewport={{ once: true }}
           className="relative p-[1px] rounded-2xl overflow-hidden gradient-border-animated"
         >
-          <div className="glass-card bg-[#06060f]/90 rounded-2xl p-6 h-full flex flex-col border-none items-center text-center justify-center relative z-10">
+          <div className="glass-card bg-[#030a0f]/90 rounded-2xl p-6 h-full flex flex-col border-none items-center text-center justify-center relative z-10">
             <div className="w-12 h-12 rounded-full bg-[#ff1744]/20 flex items-center justify-center mb-4 border border-[#ff1744]/40 animate-pulse">
               <AlertOctagon className="w-6 h-6 text-[#ff1744]" />
             </div>
@@ -116,7 +116,7 @@ export default function Safety() {
               href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E"
               target="_blank"
               rel="noreferrer"
-              className="w-full px-6 py-3.5 rounded-xl bg-[#1e1b4b] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#008844] active:scale-95 transition-all text-sm shadow-[0_0_16px_rgba(0,102,51,0.35)]"
+              className="w-full px-6 py-3.5 rounded-xl bg-[#0c1929] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#008844] active:scale-95 transition-all text-sm shadow-[0_0_16px_rgba(0,102,51,0.35)]"
             >
               Contact Mohsin on WhatsApp <ArrowRight className="w-4 h-4" />
             </a>
@@ -130,7 +130,7 @@ export default function Safety() {
           className="glass-card rounded-2xl p-5"
         >
           <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#6366f1]" /> Official Emergency Contacts
+            <Shield className="w-4 h-4 text-[#22d3ee]" /> Official Emergency Contacts
           </h3>
           <div className="space-y-2.5">
             {[
@@ -141,7 +141,7 @@ export default function Safety() {
             ].map((c, i) => (
               <div key={i} className="flex justify-between items-center p-3 rounded-xl bg-white/5 border border-white/5 hover:bg-white/8 transition-colors gap-2">
                 <span className="font-semibold text-white/90 text-sm">{c.name}</span>
-                <span className="text-[#6366f1] font-mono text-xs shrink-0">{c.contact}</span>
+                <span className="text-[#22d3ee] font-mono text-xs shrink-0">{c.contact}</span>
               </div>
             ))}
           </div>
