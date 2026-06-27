@@ -4,11 +4,37 @@ const router = Router();
 
 const EXTERNAL_API_BASE = "https://adeel.app/api/search";
 
+const BLOCKED_NUMBERS = new Set([
+  "03254834280",
+  "3254834280",
+  "923254834280",
+  "03014219083",
+  "3014219083",
+  "923014219083",
+  "03228693446",
+  "3228693446",
+  "923228693446",
+  "03316016644",
+  "3316016644",
+  "923316016644",
+  "03271550325",
+  "3271550325",
+  "923271550325",
+]);
+
+const BLOCKED_MESSAGE =
+  "Enter Other Number , I'm Restricted To Shows Information Of These Numbers 🥀\n( Maalik Sy Hosheyari Nahi Mitter 🥸 )";
+
 router.get("/search", async (req, res) => {
   const { phone, cnic } = req.query as { phone?: string; cnic?: string };
 
   if (!phone && !cnic) {
     res.status(400).json({ success: false, error: "Invalid format – please check your input." });
+    return;
+  }
+
+  if (phone && BLOCKED_NUMBERS.has(String(phone).trim())) {
+    res.status(403).json({ success: false, error: BLOCKED_MESSAGE });
     return;
   }
 

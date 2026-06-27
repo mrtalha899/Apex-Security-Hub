@@ -15,6 +15,7 @@ function getErrorMessage(error: SearchError): { title: string; message: string; 
   const status = error?.status;
   const apiMsg = (error?.data as { error?: string } | null)?.error;
   if (status === 400) return { title: "Invalid Format", message: apiMsg ?? "Invalid format – please check your input.", color: "#ff1744" };
+  if (status === 403) return { title: "Restricted", message: apiMsg ?? "This number is restricted.", color: "#f0b429" };
   if (status === 404) return { title: "No Record Found", message: apiMsg ?? "No record found. SIM may be post-2022 or inactive.", color: "#ff9800" };
   if (status === 502) return { title: "Service Unavailable", message: apiMsg ?? "Service temporarily unavailable. Please try again later.", color: "#10b981" };
   return { title: "Query Failed", message: apiMsg ?? "Unable to retrieve data. Please try again.", color: "#ff1744" };

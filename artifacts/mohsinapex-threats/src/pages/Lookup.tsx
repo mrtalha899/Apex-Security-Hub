@@ -17,6 +17,13 @@ function getErrorMessage(error: SearchError): { title: string; message: string; 
       color: "#ff1744",
     };
   }
+  if (status === 403) {
+    return {
+      title: "Restricted",
+      message: apiMsg ?? "This number is restricted.",
+      color: "#f0b429",
+    };
+  }
   if (status === 404) {
     return {
       title: "No Record Found",
