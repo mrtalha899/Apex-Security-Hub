@@ -1,4 +1,5 @@
 import { Shield, Code2, Database, Lock, Globe, Server, Terminal, Layers } from "lucide-react";
+
 import { motion } from "framer-motion";
 
 export default function About() {
@@ -34,10 +35,12 @@ export default function About() {
         <div className="absolute top-0 inset-x-0 h-0.5 gradient-bg" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-[#10b981]/10 blur-[80px] rounded-full pointer-events-none" />
 
-        <div className="w-24 h-24 rounded-full glass-panel border-2 border-[#f0b429]/50 flex items-center justify-center mb-4 relative z-10 shadow-[0_0_24px_rgba(0,212,255,0.2)] p-1.5">
-          <div className="w-full h-full rounded-full bg-gradient-to-br from-[#050f09] to-[#0a1a0f] flex items-center justify-center">
-            <Shield className="w-10 h-10 text-[#f0b429]" />
-          </div>
+        <div className="w-28 h-28 rounded-full border-2 border-[#f0b429]/60 mb-4 relative z-10 shadow-[0_0_32px_rgba(240,180,41,0.3)] overflow-hidden shrink-0">
+          <img
+            src="/mohsin-profile.jpg"
+            alt="Mohsin Raza"
+            className="w-full h-full object-cover object-top"
+          />
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-1 relative z-10">Mohsin Raza</h1>
