@@ -40,7 +40,7 @@ export default function Contact() {
             className="block relative p-[1px] rounded-3xl overflow-hidden group"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-[#00e676] to-[#006633] opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="glass-card bg-[#0a0e1a]/95 rounded-3xl p-8 relative z-10 h-full border-none">
+            <div className="glass-card bg-[#050f09]/95 rounded-3xl p-8 relative z-10 h-full border-none">
               <div className="w-14 h-14 rounded-2xl bg-[#00e676]/20 flex items-center justify-center mb-6">
                 <MessageSquare className="w-7 h-7 text-[#00e676]" />
               </div>
@@ -52,8 +52,8 @@ export default function Contact() {
 
           <div className="glass-card rounded-3xl p-8">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-[#00d4ff]/10 flex items-center justify-center shrink-0">
-                <Clock className="w-6 h-6 text-[#00d4ff]" />
+              <div className="w-12 h-12 rounded-xl bg-[#f0b429]/10 flex items-center justify-center shrink-0">
+                <Clock className="w-6 h-6 text-[#f0b429]" />
               </div>
               <div>
                 <h4 className="font-bold text-white">Operating Hours</h4>
@@ -81,10 +81,10 @@ export default function Contact() {
           className="lg:col-span-3"
         >
           <div className="glass-card rounded-3xl p-8 md:p-10 h-full relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#7b2ffc]/10 blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#10b981]/10 blur-[100px] pointer-events-none" />
             
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-              <Mail className="w-6 h-6 text-[#7b2ffc]" /> Send a Secure Message
+              <Mail className="w-6 h-6 text-[#10b981]" /> Send a Secure Message
             </h2>
 
             {isSubmitted ? (
@@ -100,7 +100,7 @@ export default function Contact() {
                 <p className="text-white/60">Thank you for reaching out. I will respond to your provided email address shortly.</p>
                 <button 
                   onClick={() => setIsSubmitted(false)}
-                  className="mt-6 text-sm text-[#00d4ff] hover:underline"
+                  className="mt-6 text-sm text-[#f0b429] hover:underline"
                 >
                   Send another message
                 </button>
@@ -115,7 +115,7 @@ export default function Contact() {
                       type="text" 
                       value={formState.name}
                       onChange={e => setFormState({...formState, name: e.target.value})}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/50 transition-all"
+                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all"
                       placeholder="Jane Doe"
                     />
                   </div>
@@ -126,7 +126,7 @@ export default function Contact() {
                       type="email" 
                       value={formState.email}
                       onChange={e => setFormState({...formState, email: e.target.value})}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/50 transition-all"
+                      className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all"
                       placeholder="secure@example.com"
                     />
                   </div>
@@ -138,7 +138,7 @@ export default function Contact() {
                     rows={5}
                     value={formState.message}
                     onChange={e => setFormState({...formState, message: e.target.value})}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/50 transition-all resize-none"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all resize-none"
                     placeholder="Describe your situation or inquiry securely..."
                   />
                 </div>

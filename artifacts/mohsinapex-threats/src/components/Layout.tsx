@@ -26,11 +26,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-[100dvh] relative flex flex-col font-sans selection:bg-[#00d4ff]/30 selection:text-white">
+    <div className="min-h-[100dvh] relative flex flex-col font-sans selection:bg-[#f0b429]/30 selection:text-white">
       {/* Background Animations */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00d4ff]/20 blur-[120px] animate-blob mix-blend-screen" />
-        <div className="absolute top-[20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#7b2ffc]/20 blur-[120px] animate-blob animation-delay-2000 mix-blend-screen" />
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#f0b429]/20 blur-[120px] animate-blob mix-blend-screen" />
+        <div className="absolute top-[20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#10b981]/20 blur-[120px] animate-blob animation-delay-2000 mix-blend-screen" />
         <div className="absolute bottom-[-20%] left-[20%] w-[40%] h-[40%] rounded-full bg-[#006633]/20 blur-[120px] animate-blob animation-delay-4000 mix-blend-screen" />
         <div
           className="absolute inset-0 opacity-[0.03]"
@@ -48,11 +48,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 overflow-hidden">
-                <Shield className="w-5 h-5 text-[#00d4ff] relative z-10 group-hover:scale-110 transition-transform duration-300" />
+                <Shield className="w-5 h-5 text-[#f0b429] relative z-10 group-hover:scale-110 transition-transform duration-300" />
                 <div className="absolute inset-0 gradient-bg opacity-20 group-hover:opacity-40 transition-opacity" />
               </div>
               <span className="text-base sm:text-2xl font-bold tracking-tight text-white">
-                MohsinApex<span className="text-[#00d4ff]">-</span>Threats
+                MohsinApex<span className="text-[#f0b429]">-</span>Threats
               </span>
             </Link>
 
@@ -101,7 +101,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-x-0 top-[72px] z-40 p-4 md:hidden"
           >
-            <div className="glass-card rounded-2xl overflow-hidden flex flex-col p-2 border border-[#00d4ff]/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            <div className="glass-card rounded-2xl overflow-hidden flex flex-col p-2 border border-[#f0b429]/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
@@ -113,7 +113,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     }`}
                   >
                     <span className="font-medium">{link.label}</span>
-                    {isActive && <ChevronRight className="w-4 h-4 text-[#00d4ff]" />}
+                    {isActive && <ChevronRight className="w-4 h-4 text-[#f0b429]" />}
                   </Link>
                 );
               })}
@@ -139,13 +139,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-white/10 bg-[#0a0e1a]/80 backdrop-blur-md relative z-10">
+      <footer className="mt-auto border-t border-white/10 bg-[#050f09]/80 backdrop-blur-md relative z-10">
         <div className="container mx-auto px-4 py-8 md:py-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
             {/* Brand */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Shield className="w-5 h-5 text-[#7b2ffc]" />
+                <Shield className="w-5 h-5 text-[#10b981]" />
                 <span className="text-base font-bold text-white">MohsinApex-Threats</span>
               </div>
               <p className="text-sm text-white/55 max-w-sm leading-relaxed">
@@ -158,7 +158,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <h4 className="font-semibold text-white mb-3 text-sm">Quick Links</h4>
               <div className="grid grid-cols-2 gap-y-2 gap-x-4">
                 {navLinks.map(link => (
-                  <Link key={link.href} href={link.href} className="text-sm text-white/55 hover:text-[#00d4ff] transition-colors">
+                  <Link key={link.href} href={link.href} className="text-sm text-white/55 hover:text-[#f0b429] transition-colors">
                     {link.label}
                   </Link>
                 ))}
@@ -185,10 +185,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 {/* Email */}
                 <a
                   href="mailto:talkmohsin.pk@gmail.com"
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#00d4ff]/8 border border-[#00d4ff]/20 text-white hover:bg-[#00d4ff]/15 hover:border-[#00d4ff]/40 transition-all text-sm group"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#f0b429]/8 border border-[#f0b429]/20 text-white hover:bg-[#f0b429]/15 hover:border-[#f0b429]/40 transition-all text-sm group"
                 >
-                  <Mail className="w-4 h-4 text-[#00d4ff] shrink-0" />
-                  <span className="group-hover:text-[#00d4ff] transition-colors truncate">talkmohsin.pk@gmail.com</span>
+                  <Mail className="w-4 h-4 text-[#f0b429] shrink-0" />
+                  <span className="group-hover:text-[#f0b429] transition-colors truncate">talkmohsin.pk@gmail.com</span>
                 </a>
 
                 {/* GitHub */}

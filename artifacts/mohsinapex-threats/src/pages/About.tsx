@@ -29,19 +29,19 @@ export default function About() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-card rounded-2xl p-6 md:p-8 mb-6 relative overflow-hidden text-center flex flex-col items-center border-[#00d4ff]/20"
+        className="glass-card rounded-2xl p-6 md:p-8 mb-6 relative overflow-hidden text-center flex flex-col items-center border-[#f0b429]/20"
       >
         <div className="absolute top-0 inset-x-0 h-0.5 gradient-bg" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-[#7b2ffc]/10 blur-[80px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-[#10b981]/10 blur-[80px] rounded-full pointer-events-none" />
 
-        <div className="w-24 h-24 rounded-full glass-panel border-2 border-[#00d4ff]/50 flex items-center justify-center mb-4 relative z-10 shadow-[0_0_24px_rgba(0,212,255,0.2)] p-1.5">
-          <div className="w-full h-full rounded-full bg-gradient-to-br from-[#0a0e1a] to-[#1a1f3c] flex items-center justify-center">
-            <Shield className="w-10 h-10 text-[#00d4ff]" />
+        <div className="w-24 h-24 rounded-full glass-panel border-2 border-[#f0b429]/50 flex items-center justify-center mb-4 relative z-10 shadow-[0_0_24px_rgba(0,212,255,0.2)] p-1.5">
+          <div className="w-full h-full rounded-full bg-gradient-to-br from-[#050f09] to-[#0a1a0f] flex items-center justify-center">
+            <Shield className="w-10 h-10 text-[#f0b429]" />
           </div>
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-1 relative z-10">Mohsin Raza</h1>
-        <p className="text-base text-[#00d4ff] font-medium tracking-wide mb-4 uppercase relative z-10">
+        <p className="text-base text-[#f0b429] font-medium tracking-wide mb-4 uppercase relative z-10">
           Full Stack Developer & Digital Security Expert
         </p>
         <p className="text-white/70 max-w-2xl leading-relaxed text-sm sm:text-base relative z-10 font-light">
@@ -59,8 +59,8 @@ export default function About() {
             className="glass-card rounded-2xl p-5"
           >
             <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#7b2ffc]/20 flex items-center justify-center">
-                <Shield className="w-3.5 h-3.5 text-[#7b2ffc]" />
+              <div className="w-7 h-7 rounded-lg bg-[#10b981]/20 flex items-center justify-center">
+                <Shield className="w-3.5 h-3.5 text-[#10b981]" />
               </div>
               Why I Built This
             </h2>
@@ -87,9 +87,9 @@ export default function About() {
                 <motion.div
                   key={i}
                   variants={itemVariants}
-                  className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:bg-white/10 hover:border-[#00d4ff]/30 transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:bg-white/10 hover:border-[#f0b429]/30 transition-colors"
                 >
-                  <skill.icon className="w-3.5 h-3.5 text-[#00d4ff] shrink-0" />
+                  <skill.icon className="w-3.5 h-3.5 text-[#f0b429] shrink-0" />
                   {skill.label}
                 </motion.div>
               ))}

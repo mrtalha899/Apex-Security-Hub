@@ -62,35 +62,35 @@
 }
 
 :root {
-  --background: 226 44% 7%; /* #0a0e1a */
+  --background: 150 50% 4%; /* #050f09 dark forest */
   --foreground: 0 0% 100%;
   
-  --card: 226 44% 10%;
+  --card: 150 40% 7%;
   --card-foreground: 0 0% 100%;
   --card-border: 0 0% 100% / 0.12;
 
-  --popover: 226 44% 10%;
+  --popover: 150 40% 7%;
   --popover-foreground: 0 0% 100%;
   --popover-border: 0 0% 100% / 0.12;
 
-  --primary: 190 100% 50%; /* #00d4ff cyan */
-  --primary-foreground: 0 0% 100%;
+  --primary: 43 95% 56%; /* #f0b429 gold */
+  --primary-foreground: 0 0% 5%;
 
-  --secondary: 262 97% 59%; /* #7b2ffc purple */
+  --secondary: 160 84% 39%; /* #10b981 emerald */
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 226 44% 15%;
-  --muted-foreground: 226 20% 70%;
+  --muted: 150 30% 12%;
+  --muted-foreground: 150 15% 65%;
 
   --accent: 150 100% 45%; /* #00e676 success green */
-  --accent-foreground: 226 44% 7%;
+  --accent-foreground: 150 50% 4%;
 
   --destructive: 348 100% 55%; /* #ff1744 error red */
   --destructive-foreground: 0 0% 100%;
 
   --border: 0 0% 100% / 0.12;
   --input: 0 0% 100% / 0.12;
-  --ring: 190 100% 50%;
+  --ring: 43 95% 56%;
 
   --radius: 0.75rem;
 }
@@ -107,7 +107,7 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground overflow-x-hidden;
-    background-color: #0a0e1a;
+    background-color: #050f09;
     overscroll-behavior-y: none;
   }
   /* Prevent iOS Safari auto-zoom on focus — keep all inputs at 16px minimum */
@@ -127,16 +127,16 @@
 
 @layer utilities {
   .glass-panel {
-    @apply backdrop-blur-[20px] bg-white/[0.03] border border-white/[0.08] shadow-[0_0_15px_rgba(0,212,255,0.05)];
+    @apply backdrop-blur-[20px] bg-white/[0.03] border border-white/[0.08] shadow-[0_0_15px_rgba(240,180,41,0.05)];
   }
   
   .glass-card {
-    @apply backdrop-blur-[20px] bg-white/[0.06] border border-white/[0.12] shadow-[0_0_15px_rgba(0,212,255,0.1)] transition-all duration-300;
+    @apply backdrop-blur-[20px] bg-white/[0.06] border border-white/[0.12] shadow-[0_0_15px_rgba(240,180,41,0.1)] transition-all duration-300;
   }
   
   .glass-card:hover {
-    box-shadow: 0 0 25px rgba(0,212,255,0.2), inset 0 0 10px rgba(123,47,252,0.1);
-    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 25px rgba(240,180,41,0.2), inset 0 0 10px rgba(16,185,129,0.1);
+    border-color: rgba(240, 180, 41, 0.3);
   }
   
   .text-primary-glass {
@@ -152,7 +152,7 @@
   }
   
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00d4ff] to-[#7b2ffc];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#f0b429] to-[#10b981];
   }
   
   .gradient-border-animated {
@@ -168,13 +168,13 @@
     z-index: -1;
     margin: -1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, #00d4ff, #7b2ffc, #00d4ff);
+    background: linear-gradient(135deg, #f0b429, #10b981, #f0b429);
     background-size: 200% 200%;
     animation: gradientShift 3s ease infinite;
   }
   
   .gradient-bg {
-    background: linear-gradient(135deg, #00d4ff, #7b2ffc);
+    background: linear-gradient(135deg, #f0b429, #10b981);
   }
 }
 

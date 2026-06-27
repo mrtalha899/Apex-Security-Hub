@@ -16,7 +16,7 @@ function getErrorMessage(error: SearchError): { title: string; message: string; 
   const apiMsg = (error?.data as { error?: string } | null)?.error;
   if (status === 400) return { title: "Invalid Format", message: apiMsg ?? "Invalid format – please check your input.", color: "#ff1744" };
   if (status === 404) return { title: "No Record Found", message: apiMsg ?? "No record found. SIM may be post-2022 or inactive.", color: "#ff9800" };
-  if (status === 502) return { title: "Service Unavailable", message: apiMsg ?? "Service temporarily unavailable. Please try again later.", color: "#7b2ffc" };
+  if (status === 502) return { title: "Service Unavailable", message: apiMsg ?? "Service temporarily unavailable. Please try again later.", color: "#10b981" };
   return { title: "Query Failed", message: apiMsg ?? "Unable to retrieve data. Please try again.", color: "#ff1744" };
 }
 
@@ -95,7 +95,7 @@ export default function Home() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card mb-4 border-[#00d4ff]/30"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card mb-4 border-[#f0b429]/30"
         >
           <span className="flex h-2 w-2 rounded-full bg-[#00e676] animate-pulse" />
           <span className="text-xs font-medium text-white/80 tracking-wide uppercase">System Online & Secure</span>
@@ -108,8 +108,8 @@ export default function Home() {
           className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3 leading-snug max-w-2xl drop-shadow-2xl"
         >
           Unmask Any{" "}
-          <span className="text-[#00d4ff]">Unknown Number</span>{" "}
-          or <span className="text-[#a78bfa]">CNIC</span> in Seconds
+          <span className="text-[#f0b429]">Unknown Number</span>{" "}
+          or <span className="text-[#fcd34d]">CNIC</span> in Seconds
         </motion.h1>
 
         <motion.p
@@ -130,14 +130,14 @@ export default function Home() {
         >
           {/* PRO badge */}
           <div className="flex items-center justify-between mb-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card border-[#00d4ff]/30 shadow-[0_0_15px_rgba(0,212,255,0.15)]">
-              <Shield className="w-3.5 h-3.5 text-[#00d4ff] shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card border-[#f0b429]/30 shadow-[0_0_15px_rgba(0,212,255,0.15)]">
+              <Shield className="w-3.5 h-3.5 text-[#f0b429] shrink-0" />
               <span className="text-xs font-bold text-white tracking-wide whitespace-nowrap">PRO ACCESS ACTIVE</span>
             </div>
           </div>
 
           <div className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#7b2ffc]/10 rounded-full blur-[60px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-[#10b981]/10 rounded-full blur-[60px] pointer-events-none" />
 
             {/* Tab switcher */}
             <div className="flex p-1 bg-black/40 rounded-xl mb-5 relative z-10 border border-white/5 w-full">
@@ -161,7 +161,7 @@ export default function Home() {
 
             {/* Format hint */}
             <div className="flex items-start gap-2 mb-4 px-1 text-xs text-white/40">
-              <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#00d4ff]/60" />
+              <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#f0b429]/60" />
               {tab === "phone"
                 ? "Accepted: 03XXXXXXXXX (11 digits), 3XXXXXXXXX (10 digits), or 92XXXXXXXXXX (12 digits)"
                 : "Accepted: 13 consecutive digits, no dashes (e.g. 3520212345678)"}
@@ -171,8 +171,8 @@ export default function Home() {
             <form onSubmit={handleSearch} className="relative z-10 mb-3">
               <div className="flex flex-col sm:flex-row gap-3 mb-3">
                 <div className="relative flex-1">
-                  <div className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#00d4ff]/20 flex items-center justify-center pointer-events-none">
-                    <Search className="w-3 h-3 text-[#00d4ff]" />
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#f0b429]/20 flex items-center justify-center pointer-events-none">
+                    <Search className="w-3 h-3 text-[#f0b429]" />
                   </div>
                   <input
                     type={tab === "phone" ? "tel" : "text"}
@@ -185,7 +185,7 @@ export default function Home() {
                     autoCorrect="off"
                     autoCapitalize="none"
                     spellCheck={false}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/50 transition-all font-mono tracking-wider text-base"
+                    className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#f0b429]/50 focus:ring-1 focus:ring-[#f0b429]/50 transition-all font-mono tracking-wider text-base"
                   />
                 </div>
                 <button
@@ -222,8 +222,8 @@ export default function Home() {
             className="flex flex-col items-center justify-center py-12 glass-card rounded-2xl mb-6"
           >
             <div className="w-16 h-16 relative mb-6">
-              <div className="absolute inset-0 border-t-2 border-[#00d4ff] rounded-full animate-spin" />
-              <div className="absolute inset-2 border-r-2 border-[#7b2ffc] rounded-full animate-spin" style={{ animationDirection: "reverse" }} />
+              <div className="absolute inset-0 border-t-2 border-[#f0b429] rounded-full animate-spin" />
+              <div className="absolute inset-2 border-r-2 border-[#10b981] rounded-full animate-spin" style={{ animationDirection: "reverse" }} />
               <Shield className="absolute inset-0 m-auto w-6 h-6 text-white/50" />
             </div>
             <h3 className="text-lg font-bold text-white mb-2">Interfacing with secure database</h3>
@@ -267,7 +267,7 @@ export default function Home() {
                 Record Verified
               </h2>
               {data.type === "cnic" && data.total && (
-                <div className="px-4 py-1.5 rounded-full bg-[#7b2ffc]/20 border border-[#7b2ffc]/40 text-[#00d4ff] font-bold text-sm">
+                <div className="px-4 py-1.5 rounded-full bg-[#10b981]/20 border border-[#10b981]/40 text-[#f0b429] font-bold text-sm">
                   {data.total} SIM{data.total > 1 ? "s" : ""} Found
                 </div>
               )}
@@ -276,7 +276,7 @@ export default function Home() {
             {/* Phone result */}
             {data.type === "phone" && !Array.isArray(data.data) && (
               <div className="relative p-[1px] rounded-2xl gradient-border-animated">
-                <div className="glass-card bg-[#0a0e1a]/90 rounded-2xl p-5 sm:p-8 w-full border-none">
+                <div className="glass-card bg-[#050f09]/90 rounded-2xl p-5 sm:p-8 w-full border-none">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {[
                       { label: "Full Name",         value: data.data.Name,          id: "name" },
@@ -288,7 +288,7 @@ export default function Home() {
                         key={field.id}
                         className={`bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col relative group ${field.full ? "sm:col-span-2" : ""}`}
                       >
-                        <span className="text-[10px] uppercase font-bold text-[#00d4ff] tracking-widest mb-1">{field.label}</span>
+                        <span className="text-[10px] uppercase font-bold text-[#f0b429] tracking-widest mb-1">{field.label}</span>
                         <div className="flex items-center justify-between gap-2 min-w-0">
                           <span className="text-base text-white font-mono break-all leading-tight pr-2">{field.value}</span>
                           <button
@@ -312,7 +312,7 @@ export default function Home() {
             {data.type === "cnic" && Array.isArray(data.data) && (
               <div className="space-y-3">
                 {data.data.map((record, index) => (
-                  <div key={index} className="glass-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#00d4ff] hover:border-l-[#7b2ffc] transition-colors">
+                  <div key={index} className="glass-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#f0b429] hover:border-l-[#10b981] transition-colors">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="flex flex-col">
                         <span className="text-[10px] uppercase font-bold text-white/40 tracking-widest mb-1">Name</span>
@@ -385,8 +385,8 @@ export default function Home() {
                 <div className="space-y-2">
                   {STEPS.map((s) => (
                     <div key={s.n} className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] relative overflow-hidden">
-                      <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#00d4ff] to-[#7b2ffc]" />
-                      <div className="w-8 h-8 rounded-full bg-white/8 border border-white/15 flex items-center justify-center shrink-0 font-bold text-sm text-[#00d4ff]">{s.n}</div>
+                      <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#f0b429] to-[#10b981]" />
+                      <div className="w-8 h-8 rounded-full bg-white/8 border border-white/15 flex items-center justify-center shrink-0 font-bold text-sm text-[#f0b429]">{s.n}</div>
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-white">{s.title}</p>
                         <p className="text-xs text-white/60 leading-relaxed mt-0.5">{s.desc}</p>
@@ -398,7 +398,7 @@ export default function Home() {
                   {CONTACTS.map((c) => (
                     <div key={c.name} className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-2.5 text-center">
                       <p className="text-[10px] font-bold text-white/50 uppercase tracking-wider mb-0.5">{c.name}</p>
-                      <p className="text-[11px] font-mono text-[#00d4ff]">{c.val}</p>
+                      <p className="text-[11px] font-mono text-[#f0b429]">{c.val}</p>
                     </div>
                   ))}
                 </div>
@@ -440,11 +440,11 @@ export default function Home() {
           { icon: Lock,     label: "Encrypted",      sub: "Zero Logging" },
         ].map((stat, i) => (
           <motion.div key={i} variants={itemVariants} className="glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center group">
-            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-2 group-hover:scale-110 group-hover:bg-[#00d4ff]/10 transition-all duration-300">
-              <stat.icon className="w-5 h-5 text-[#00d4ff]" />
+            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-2 group-hover:scale-110 group-hover:bg-[#f0b429]/10 transition-all duration-300">
+              <stat.icon className="w-5 h-5 text-[#f0b429]" />
             </div>
             <h3 className="text-base font-bold text-white">{stat.label}</h3>
-            <p className="text-[10px] font-medium text-[#7b2ffc] uppercase tracking-wider">{stat.sub}</p>
+            <p className="text-[10px] font-medium text-[#10b981] uppercase tracking-wider">{stat.sub}</p>
           </motion.div>
         ))}
       </motion.section>
@@ -463,8 +463,8 @@ export default function Home() {
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {[
-            { icon: Search,        title: "SIM Lookup",           desc: "Identify the owner of any Pakistani mobile number instantly.", link: "/lookup", accent: "from-[#00d4ff]/15" },
-            { icon: UserCheck,     title: "CNIC Reverse Lookup",  desc: "Find all registered SIMs linked to a specific 13-digit CNIC.", link: "/lookup", accent: "from-[#7b2ffc]/15" },
+            { icon: Search,        title: "SIM Lookup",           desc: "Identify the owner of any Pakistani mobile number instantly.", link: "/lookup", accent: "from-[#f0b429]/15" },
+            { icon: UserCheck,     title: "CNIC Reverse Lookup",  desc: "Find all registered SIMs linked to a specific 13-digit CNIC.", link: "/lookup", accent: "from-[#10b981]/15" },
             { icon: AlertTriangle, title: "Threat Assessment",    desc: "Identify and report numbers used for blackmail or harassment.", link: "/safety", accent: "from-[#ff1744]/15" },
             { icon: Shield,        title: "Safety Resources",     desc: "Step-by-step actionable guides to protect your digital rights.", link: "/safety", accent: "from-[#00e676]/15" },
           ].map((f, i) => (
@@ -477,12 +477,12 @@ export default function Home() {
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${f.accent} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400`} />
               <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center border border-white/5 group-hover:border-white/20 transition-colors shrink-0 relative z-10">
-                <f.icon className="w-5 h-5 text-white group-hover:text-[#00d4ff] transition-colors" />
+                <f.icon className="w-5 h-5 text-white group-hover:text-[#f0b429] transition-colors" />
               </div>
               <div className="relative z-10 min-w-0">
                 <h3 className="text-base font-bold text-white mb-1 flex items-center justify-between">
                   {f.title}
-                  <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all text-[#00d4ff]" />
+                  <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all text-[#f0b429]" />
                 </h3>
                 <p className="text-white/60 text-sm leading-relaxed">{f.desc}</p>
               </div>
@@ -499,14 +499,14 @@ export default function Home() {
         className="mb-4 relative overflow-hidden rounded-2xl p-[1px]"
       >
         <div className="absolute inset-0 gradient-bg" />
-        <div className="relative bg-[#0a0e1a] px-6 py-5 md:px-8 md:py-6 rounded-2xl z-10">
+        <div className="relative bg-[#050f09] px-6 py-5 md:px-8 md:py-6 rounded-2xl z-10">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#00d4ff] mb-3 uppercase tracking-wider font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00d4ff] animate-pulse" /> Paid API — Now Available
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#f0b429] mb-3 uppercase tracking-wider font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#f0b429] animate-pulse" /> Paid API — Now Available
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-1.5 leading-snug">
-                Build Apps on <span className="text-[#00d4ff]">Real Intelligence Data</span>
+                Build Apps on <span className="text-[#f0b429]">Real Intelligence Data</span>
               </h2>
               <p className="text-white/55 text-sm max-w-md leading-relaxed">
                 Get direct REST API access to Pakistan's SIM &amp; CNIC database. JSON responses, sub-3s latency, and 99.9% uptime — integrate in under an hour.
