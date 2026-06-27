@@ -1,10 +1,24 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import { useSearch } from "@workspace/api-client-react";
+import type { ErrorType, ErrorResponse } from "@workspace/api-client-react";
 import {
   Search, Shield, Server, Lock, UserCheck, AlertTriangle,
-  ChevronRight, Activity, AlertOctagon, ArrowRight, ChevronDown, Phone, CreditCard
+  ChevronRight, Activity, AlertOctagon, ArrowRight, ChevronDown,
+  Phone, CreditCard, CheckCircle2, AlertCircle, Copy, Info
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+type SearchError = ErrorType<ErrorResponse>;
+
+function getErrorMessage(error: SearchError): { title: string; message: string; color: string } {
+  const status = error?.status;
+  const apiMsg = (error?.data as { error?: string } | null)?.error;
+  if (status === 400) return { title: "Invalid Format", message: apiMsg ?? "Invalid format – please check your input.", color: "#ff1744" };
+  if (status === 404) return { title: "No Record Found", message: apiMsg ?? "No record found. SIM may be post-2022 or inactive.", color: "#ff9800" };
+  if (status === 502) return { title: "Service Unavailable", message: apiMsg ?? "Service temporarily unavailable. Please try again later.", color: "#7b2ffc" };
+  return { title: "Query Failed", message: apiMsg ?? "Unable to retrieve data. Please try again.", color: "#ff1744" };
+}
 
 const STEPS = [
   { n: 1, title: "Stop & Breathe",       desc: "Do not panic or comply. Extortionists rely on your fear — stay calm." },
@@ -15,10 +29,10 @@ const STEPS = [
 ];
 
 const CONTACTS = [
-  { name: "FIA Cyber Crime",    val: "9911 / fia.gov.pk" },
-  { name: "NR3C",               val: "nr3c.gov.pk" },
-  { name: "PTA Cybercrime",     val: "pta.gov.pk/cybercrime" },
-  { name: "Police Emergency",   val: "Dial 15" },
+  { name: "FIA Cyber Crime",  val: "9911 / fia.gov.pk" },
+  { name: "NR3C",             val: "nr3c.gov.pk" },
+  { name: "PTA Cybercrime",   val: "pta.gov.pk/cybercrime" },
+  { name: "Police Emergency", val: "Dial 15" },
 ];
 
 const containerVariants = {
@@ -32,20 +46,45 @@ const itemVariants = {
 
 export default function Home() {
   const [, setLocation] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isCnic, setIsCnic] = useState(false);
   const [safetyOpen, setSafetyOpen] = useState(false);
+
+  // Search state
+  const [tab, setTab] = useState<"phone" | "cnic">("phone");
+  const [inputValue, setInputValue] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const searchParams = tab === "phone" ? { phone: inputValue } : { cnic: inputValue };
+
+  const { data, isLoading, error, isFetching } = useSearch(searchParams, {
+    query: {
+      enabled: isSearching && inputValue.trim().length > 0,
+      retry: false,
+      staleTime: 1000 * 60 * 5,
+    }
+  });
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!searchQuery.trim()) return;
-    const query = searchQuery.replace(/\D/g, "");
-    const isActuallyCnic = isCnic || query.length === 13;
-    const params = new URLSearchParams();
-    if (isActuallyCnic) { params.set("cnic", query); params.set("tab", "cnic"); }
-    else { params.set("phone", query); params.set("tab", "phone"); }
-    setLocation(`/lookup?${params.toString()}`);
+    if (!inputValue.trim()) return;
+    setIsSearching(true);
   };
+
+  const copyToClipboard = (text: string, id: string) => {
+    navigator.clipboard.writeText(text).catch(() => {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+    });
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const activeLoading = isLoading || (isFetching && isSearching);
+  const typedError = error as SearchError | null;
 
   return (
     <div className="container mx-auto px-4 py-4">
@@ -82,71 +121,229 @@ export default function Home() {
           Real owner · Registered address · Linked SIMs — all from one secure lookup.
         </motion.p>
 
-        {/* Search bar */}
+        {/* ── Full Search Widget ── */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
           className="w-full max-w-xl"
         >
-          {/* Mode toggle pills */}
-          <div className="flex items-center gap-2 mb-2 justify-center">
-            <button
-              type="button"
-              onClick={() => setIsCnic(false)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
-                !isCnic
-                  ? "bg-[#00d4ff]/20 border-[#00d4ff]/60 text-[#00d4ff] shadow-[0_0_10px_rgba(0,212,255,0.2)]"
-                  : "bg-white/[0.04] border-white/10 text-white/45 hover:text-white/70 hover:border-white/20"
-              }`}
-            >
-              <Phone className="w-3 h-3" /> SIM / Phone
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsCnic(true)}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
-                isCnic
-                  ? "bg-[#7b2ffc]/20 border-[#7b2ffc]/60 text-[#a78bfa] shadow-[0_0_10px_rgba(123,47,252,0.2)]"
-                  : "bg-white/[0.04] border-white/10 text-white/45 hover:text-white/70 hover:border-white/20"
-              }`}
-            >
-              <CreditCard className="w-3 h-3" /> CNIC
-            </button>
+          {/* PRO badge */}
+          <div className="flex items-center justify-between mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card border-[#00d4ff]/30 shadow-[0_0_15px_rgba(0,212,255,0.15)]">
+              <Shield className="w-3.5 h-3.5 text-[#00d4ff] shrink-0" />
+              <span className="text-xs font-bold text-white tracking-wide whitespace-nowrap">PRO ACCESS ACTIVE</span>
+            </div>
           </div>
 
-          <div className="glass-card rounded-2xl p-2 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-[#00d4ff]/10 to-[#7b2ffc]/10 opacity-50 pointer-events-none" />
-            <form onSubmit={handleSearch} className="relative flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1 flex items-center">
-                <Search className="absolute left-4 w-4 h-4 text-white/40 pointer-events-none" />
-                <input
-                  type={isCnic ? "text" : "tel"}
-                  inputMode="numeric"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value.replace(/\D/g, ""))}
-                  placeholder={isCnic ? "Enter 13-digit CNIC..." : "Enter phone 03XXXXXXXXX..."}
-                  autoComplete="off"
-                  autoCorrect="off"
-                  className="w-full bg-black/20 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[#00d4ff]/50 transition-all font-mono text-base"
-                />
-              </div>
+          <div className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-[#7b2ffc]/10 rounded-full blur-[60px] pointer-events-none" />
+
+            {/* Tab switcher */}
+            <div className="flex p-1 bg-black/40 rounded-xl mb-5 relative z-10 border border-white/5 w-full">
               <button
-                type="submit"
-                className="group relative px-6 py-3.5 rounded-xl gradient-bg text-white font-bold overflow-hidden shadow-[0_0_18px_rgba(0,212,255,0.35)] hover:shadow-[0_0_28px_rgba(123,47,252,0.5)] active:scale-95 transition-all min-h-[52px]"
+                onClick={() => { setTab("phone"); setInputValue(""); setIsSearching(false); }}
+                className={`flex-1 py-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 min-h-[44px] ${
+                  tab === "phone" ? "bg-white/10 text-white shadow-lg border border-white/10" : "text-white/50 hover:text-white"
+                }`}
               >
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                <span className="relative flex items-center gap-1.5 whitespace-nowrap">
-                  Verify Record <ChevronRight className="w-4 h-4" />
-                </span>
+                <Phone className="w-4 h-4 shrink-0" /> Phone
               </button>
-            </form>
-            <div className="flex justify-center items-center gap-1.5 mt-2 text-xs text-white/40">
-              <Lock className="w-3 h-3" /> End-to-end encrypted · Zero logging
+              <button
+                onClick={() => { setTab("cnic"); setInputValue(""); setIsSearching(false); }}
+                className={`flex-1 py-3 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 min-h-[44px] ${
+                  tab === "cnic" ? "bg-white/10 text-white shadow-lg border border-white/10" : "text-white/50 hover:text-white"
+                }`}
+              >
+                <CreditCard className="w-4 h-4 shrink-0" /> CNIC
+              </button>
             </div>
+
+            {/* Format hint */}
+            <div className="flex items-start gap-2 mb-4 px-1 text-xs text-white/40">
+              <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#00d4ff]/60" />
+              {tab === "phone"
+                ? "Accepted: 03XXXXXXXXX (11 digits), 3XXXXXXXXX (10 digits), or 92XXXXXXXXXX (12 digits)"
+                : "Accepted: 13 consecutive digits, no dashes (e.g. 3520212345678)"}
+            </div>
+
+            {/* Search form */}
+            <form onSubmit={handleSearch} className="relative z-10 mb-3">
+              <div className="flex flex-col sm:flex-row gap-3 mb-3">
+                <div className="relative flex-1">
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#00d4ff]/20 flex items-center justify-center pointer-events-none">
+                    <Search className="w-3 h-3 text-[#00d4ff]" />
+                  </div>
+                  <input
+                    type={tab === "phone" ? "tel" : "text"}
+                    inputMode={tab === "phone" ? "tel" : "numeric"}
+                    pattern={tab === "phone" ? "[0-9]*" : "[0-9]{13}"}
+                    value={inputValue}
+                    onChange={(e) => { setInputValue(e.target.value.replace(/[^0-9]/g, "")); setIsSearching(false); }}
+                    placeholder={tab === "phone" ? "03001234567" : "3520212345678"}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#00d4ff]/50 focus:ring-1 focus:ring-[#00d4ff]/50 transition-all font-mono tracking-wider text-base"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={activeLoading || !inputValue.trim()}
+                  className="px-6 py-4 rounded-xl gradient-bg text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] active:scale-95 transition-all flex items-center justify-center gap-2 min-h-[56px] sm:min-w-[180px] text-base"
+                >
+                  {activeLoading ? (
+                    <>
+                      <Activity className="w-5 h-5 animate-spin" />
+                      <span>Processing...</span>
+                    </>
+                  ) : (
+                    "Run Secure Query"
+                  )}
+                </button>
+              </div>
+              <p className="text-xs text-white/40 flex items-center gap-1">
+                <Shield className="w-3 h-3 shrink-0" /> Queries are end-to-end encrypted and not logged.
+              </p>
+            </form>
           </div>
         </motion.div>
       </section>
+
+      {/* ── Inline Results ── */}
+      <AnimatePresence mode="wait">
+        {activeLoading && (
+          <motion.div
+            key="loading"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="flex flex-col items-center justify-center py-12 glass-card rounded-2xl mb-6"
+          >
+            <div className="w-16 h-16 relative mb-6">
+              <div className="absolute inset-0 border-t-2 border-[#00d4ff] rounded-full animate-spin" />
+              <div className="absolute inset-2 border-r-2 border-[#7b2ffc] rounded-full animate-spin" style={{ animationDirection: "reverse" }} />
+              <Shield className="absolute inset-0 m-auto w-6 h-6 text-white/50" />
+            </div>
+            <h3 className="text-lg font-bold text-white mb-2">Interfacing with secure database</h3>
+            <p className="text-white/50 text-sm animate-pulse text-center px-4">Processing secure request...</p>
+          </motion.div>
+        )}
+
+        {typedError && !activeLoading && (() => {
+          const { title, message, color } = getErrorMessage(typedError);
+          return (
+            <motion.div
+              key="error"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              className="glass-card rounded-2xl p-5 sm:p-6 flex items-start gap-4 mb-6"
+              style={{ borderColor: `${color}40`, backgroundColor: `${color}08` }}
+            >
+              <div className="p-2 rounded-full shrink-0" style={{ backgroundColor: `${color}20` }}>
+                <AlertCircle className="w-5 h-5" style={{ color }} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-white mb-1">{title}</h3>
+                <p className="text-sm" style={{ color: `${color}cc` }}>{message}</p>
+              </div>
+            </motion.div>
+          );
+        })()}
+
+        {data && !activeLoading && (
+          <motion.div
+            key="results"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="space-y-5 mb-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#00e676] shrink-0" />
+                Record Verified
+              </h2>
+              {data.type === "cnic" && data.total && (
+                <div className="px-4 py-1.5 rounded-full bg-[#7b2ffc]/20 border border-[#7b2ffc]/40 text-[#00d4ff] font-bold text-sm">
+                  {data.total} SIM{data.total > 1 ? "s" : ""} Found
+                </div>
+              )}
+            </div>
+
+            {/* Phone result */}
+            {data.type === "phone" && !Array.isArray(data.data) && (
+              <div className="relative p-[1px] rounded-2xl gradient-border-animated">
+                <div className="glass-card bg-[#0a0e1a]/90 rounded-2xl p-5 sm:p-8 w-full border-none">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {[
+                      { label: "Full Name",         value: data.data.Name,          id: "name" },
+                      { label: "CNIC Number",        value: data.data.CNIC ?? "N/A", id: "cnic-val" },
+                      { label: "Mobile Number",      value: data.data.Mobile,        id: "mobile" },
+                      { label: "Registered Address", value: data.data.ADDRESS,       id: "address", full: true },
+                    ].map((field) => (
+                      <div
+                        key={field.id}
+                        className={`bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col relative group ${field.full ? "sm:col-span-2" : ""}`}
+                      >
+                        <span className="text-[10px] uppercase font-bold text-[#00d4ff] tracking-widest mb-1">{field.label}</span>
+                        <div className="flex items-center justify-between gap-2 min-w-0">
+                          <span className="text-base text-white font-mono break-all leading-tight pr-2">{field.value}</span>
+                          <button
+                            onClick={() => copyToClipboard(String(field.value), field.id)}
+                            className="shrink-0 p-2 rounded-lg bg-white/10 text-white/60 hover:text-white hover:bg-white/20 active:bg-white/30 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center"
+                            title="Copy"
+                          >
+                            {copiedId === field.id
+                              ? <CheckCircle2 className="w-4 h-4 text-[#00e676]" />
+                              : <Copy className="w-4 h-4" />}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* CNIC result */}
+            {data.type === "cnic" && Array.isArray(data.data) && (
+              <div className="space-y-3">
+                {data.data.map((record, index) => (
+                  <div key={index} className="glass-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#00d4ff] hover:border-l-[#7b2ffc] transition-colors">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] uppercase font-bold text-white/40 tracking-widest mb-1">Name</span>
+                        <span className="text-white font-medium text-sm">{record.Name}</span>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-[10px] uppercase font-bold text-white/40 tracking-widest mb-1">Mobile</span>
+                        <span className="text-white font-mono text-sm flex items-center gap-2 flex-wrap">
+                          {record.Mobile}
+                          <button
+                            onClick={() => copyToClipboard(record.Mobile, `mob-${index}`)}
+                            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/50 hover:text-white transition-all min-w-[30px] min-h-[30px] flex items-center justify-center"
+                          >
+                            {copiedId === `mob-${index}`
+                              ? <CheckCircle2 className="w-3 h-3 text-[#00e676]" />
+                              : <Copy className="w-3 h-3" />}
+                          </button>
+                        </span>
+                      </div>
+                      <div className="flex flex-col sm:col-span-3">
+                        <span className="text-[10px] uppercase font-bold text-white/40 tracking-widest mb-1">Address</span>
+                        <span className="text-white/80 text-sm">{record.ADDRESS}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── Emergency Safety Panel ── */}
       <motion.section
@@ -172,9 +369,7 @@ export default function Home() {
               <p className="text-xs text-white/50">Tap to see your 5-step emergency response guide</p>
             </div>
           </div>
-          <ChevronDown
-            className={`w-4 h-4 text-white/50 transition-transform duration-300 shrink-0 ${safetyOpen ? "rotate-180" : ""}`}
-          />
+          <ChevronDown className={`w-4 h-4 text-white/50 transition-transform duration-300 shrink-0 ${safetyOpen ? "rotate-180" : ""}`} />
         </button>
 
         <AnimatePresence>
@@ -187,14 +382,11 @@ export default function Home() {
               className="overflow-hidden"
             >
               <div className="glass-card rounded-b-2xl rounded-t-none border-t-0 p-4 mt-0 space-y-4">
-                {/* Steps */}
                 <div className="space-y-2">
                   {STEPS.map((s) => (
                     <div key={s.n} className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] relative overflow-hidden">
                       <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#00d4ff] to-[#7b2ffc]" />
-                      <div className="w-8 h-8 rounded-full bg-white/8 border border-white/15 flex items-center justify-center shrink-0 font-bold text-sm text-[#00d4ff]">
-                        {s.n}
-                      </div>
+                      <div className="w-8 h-8 rounded-full bg-white/8 border border-white/15 flex items-center justify-center shrink-0 font-bold text-sm text-[#00d4ff]">{s.n}</div>
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-white">{s.title}</p>
                         <p className="text-xs text-white/60 leading-relaxed mt-0.5">{s.desc}</p>
@@ -202,8 +394,6 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-
-                {/* Emergency contacts row */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {CONTACTS.map((c) => (
                     <div key={c.name} className="rounded-xl bg-white/[0.04] border border-white/[0.08] p-2.5 text-center">
@@ -212,8 +402,6 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-
-                {/* WhatsApp CTA */}
                 <div className="flex flex-col sm:flex-row items-center gap-2 pt-1">
                   <a
                     href="https://wa.me/923254834280"
@@ -267,7 +455,6 @@ export default function Home() {
           <h2 className="text-2xl font-bold text-white mb-1.5">Intelligence Capabilities</h2>
           <p className="text-white/50 max-w-xl mx-auto text-sm">Access powerful tools to verify identities and stay protected in real-time.</p>
         </div>
-
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -313,7 +500,6 @@ export default function Home() {
       >
         <div className="absolute inset-0 gradient-bg" />
         <div className="relative bg-[#0a0e1a] px-6 py-5 md:px-8 md:py-6 rounded-2xl z-10">
-          {/* Top row */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex-1">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-[#00d4ff] mb-3 uppercase tracking-wider font-mono">
@@ -326,8 +512,6 @@ export default function Home() {
                 Get direct REST API access to Pakistan's SIM &amp; CNIC database. JSON responses, sub-3s latency, and 99.9% uptime — integrate in under an hour.
               </p>
             </div>
-
-            {/* CTA */}
             <a
               href="mailto:talkmohsin.pk@gmail.com?subject=API Access Request"
               className="shrink-0 self-start sm:self-center flex items-center gap-2 px-5 py-3 rounded-xl gradient-bg text-white font-bold whitespace-nowrap shadow-[0_0_18px_rgba(0,212,255,0.35)] hover:shadow-[0_0_28px_rgba(123,47,252,0.5)] active:scale-95 transition-all text-sm"
@@ -335,20 +519,9 @@ export default function Home() {
               Request API Access
             </a>
           </div>
-
-          {/* Feature pills */}
           <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/[0.07]">
-            {[
-              "REST / JSON",
-              "Phone Lookup",
-              "CNIC Lookup",
-              "Sub-3s Response",
-              "Per-query Pricing",
-              "Dedicated Support",
-            ].map((f) => (
-              <span key={f} className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-white/60 text-xs font-mono">
-                {f}
-              </span>
+            {["REST / JSON", "Phone Lookup", "CNIC Lookup", "Sub-3s Response", "Per-query Pricing", "Dedicated Support"].map((f) => (
+              <span key={f} className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-white/60 text-xs font-mono">{f}</span>
             ))}
           </div>
         </div>
