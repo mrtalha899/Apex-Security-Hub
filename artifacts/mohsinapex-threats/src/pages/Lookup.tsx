@@ -269,37 +269,63 @@ export default function Lookup() {
 
             {/* Phone result — single record */}
             {data.type === "phone" && !Array.isArray(data.data) && (
-              <div className="relative p-[1px] rounded-2xl sm:rounded-3xl gradient-border-animated">
-                <div className="glass-card bg-[#09090b]/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 w-full border-none">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {[
-                      { label: "Full Name",          value: data.data.Name,            id: "name" },
-                      { label: "CNIC Number",         value: data.data.CNIC ?? "N/A",   id: "cnic-val" },
-                      { label: "Mobile Number",       value: data.data.Mobile,          id: "mobile" },
-                      { label: "Registered Address",  value: data.data.ADDRESS,         id: "address", full: true },
-                    ].map((field) => (
-                      <div
-                        key={field.id}
-                        className={`bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col relative group ${field.full ? "sm:col-span-2" : ""}`}
-                      >
-                        <span className="text-[10px] uppercase font-bold text-[#7c3aed] tracking-widest mb-1">{field.label}</span>
-                        <div className="flex items-center justify-between gap-2 min-w-0">
-                          <span className="text-base sm:text-lg text-white font-mono break-all leading-tight pr-2">{field.value}</span>
-                          <button
-                            onClick={() => copyToClipboard(String(field.value), field.id)}
-                            className="shrink-0 p-2 rounded-lg bg-white/10 text-white/60 hover:text-white hover:bg-white/20 active:bg-white/30 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center"
-                            title="Copy to clipboard"
-                          >
-                            {copiedId === field.id
-                              ? <CheckCircle2 className="w-4 h-4 text-[#a78bfa]" />
-                              : <Copy className="w-4 h-4" />}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+              (!data.data.Name?.trim() && !data.data.ADDRESS?.trim()) ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4 }}
+                  className="glass-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-[#a78bfa]/20 flex flex-col items-center text-center gap-5"
+                >
+                  <div className="w-16 h-16 rounded-full bg-[#7c3aed]/15 border border-[#7c3aed]/30 flex items-center justify-center">
+                    <Info className="w-8 h-8 text-[#a78bfa]" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold text-xl mb-2">Record Not in Current Database</h3>
+                    <p className="text-white/55 text-sm leading-relaxed max-w-sm">
+                      This SIM or CNIC appears to be registered after 2022. Our database currently holds verified Pakistani records through <span className="text-[#a78bfa] font-semibold">2022 only</span> — newer registrations have not yet been indexed.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/20 text-[#a78bfa] text-xs font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] animate-pulse" />
+                    Database coverage: up to 2022
+                  </div>
+                </motion.div>
+              ) : (
+                <div className="relative p-[1px] rounded-2xl sm:rounded-3xl gradient-border-animated">
+                  <div className="glass-card bg-[#09090b]/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 w-full border-none">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {[
+                        { label: "Full Name",          value: data.data.Name,            id: "name" },
+                        { label: "CNIC Number",         value: data.data.CNIC ?? "N/A",   id: "cnic-val" },
+                        { label: "Mobile Number",       value: data.data.Mobile,          id: "mobile" },
+                        { label: "Registered Address",  value: data.data.ADDRESS,         id: "address", full: true },
+                      ].map((field, fi) => (
+                        <motion.div
+                          key={field.id}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: fi * 0.07, duration: 0.3 }}
+                          className={`bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col relative group ${field.full ? "sm:col-span-2" : ""}`}
+                        >
+                          <span className="text-[10px] uppercase font-bold text-[#7c3aed] tracking-widest mb-1">{field.label}</span>
+                          <div className="flex items-center justify-between gap-2 min-w-0">
+                            <span className="text-base sm:text-lg text-white font-mono break-all leading-tight pr-2">{field.value}</span>
+                            <button
+                              onClick={() => copyToClipboard(String(field.value), field.id)}
+                              className="shrink-0 p-2 rounded-lg bg-white/10 text-white/60 hover:text-white hover:bg-white/20 active:bg-white/30 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center"
+                              title="Copy to clipboard"
+                            >
+                              {copiedId === field.id
+                                ? <CheckCircle2 className="w-4 h-4 text-[#a78bfa]" />
+                                : <Copy className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )
             )}
 
             {/* CNIC result — multiple records */}

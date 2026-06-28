@@ -32,14 +32,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-[100dvh] relative flex flex-col overflow-x-hidden selection:bg-[#7c3aed]/30 selection:text-white" style={{fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif"}}>
-      {/* ── Static Background ── */}
+      {/* ── Animated Background ── */}
       <div className="fixed inset-0 pointer-events-none z-[-1]" aria-hidden="true">
-        {/* Top violet radial glow */}
-        <div className="absolute inset-0" style={{background:"radial-gradient(ellipse 90% 55% at 50% -10%, rgba(124,58,237,0.18) 0%, transparent 65%)"}} />
-        {/* Bottom subtle glow */}
-        <div className="absolute inset-0" style={{background:"radial-gradient(ellipse 60% 40% at 80% 110%, rgba(109,40,217,0.10) 0%, transparent 60%)"}} />
+        {/* Slow-breathing top glow */}
+        <div className="absolute inset-0 animate-glow-pulse" style={{background:"radial-gradient(ellipse 90% 55% at 50% -10%, rgba(124,58,237,0.20) 0%, transparent 65%)"}} />
+        {/* Bottom ambient */}
+        <div className="absolute inset-0 animate-glow-pulse animation-delay-3000" style={{background:"radial-gradient(ellipse 60% 40% at 80% 110%, rgba(109,40,217,0.12) 0%, transparent 60%)", animationDirection:"reverse"}} />
+        {/* Drifting center orb */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full animate-orb-drift" style={{background:"radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%)"}} />
         {/* Fine grid */}
-        <div className="absolute inset-0" style={{backgroundImage:"linear-gradient(rgba(167,139,250,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,0.04) 1px,transparent 1px)",backgroundSize:"72px 72px",opacity:1}} />
+        <div className="absolute inset-0" style={{backgroundImage:"linear-gradient(rgba(167,139,250,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,0.04) 1px,transparent 1px)",backgroundSize:"72px 72px"}} />
       </div>
 
       {/* Navigation */}
