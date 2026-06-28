@@ -31,88 +31,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-[100dvh] relative flex flex-col overflow-x-hidden selection:bg-[#10b981]/25 selection:text-white" style={{fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif"}}>
-      {/* ── Animated Background System ── */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]" aria-hidden="true">
-
-        {/* Layer 1 — Aurora (slowly rotating conic gradient) */}
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vw] animate-aurora"
-          style={{
-            background: "conic-gradient(from 0deg at 50% 50%, #011a12 0%, #064e3b 15%, #065f46 30%, #047857 45%, #011a12 60%, #022c22 75%, #064e3b 90%, #011a12 100%)",
-            opacity: 0.22,
-            filter: "blur(80px)",
-          }}
-        />
-
-        {/* Layer 2 — Floating orbs */}
-        <div className="absolute top-[-15%] left-[-5%]  w-[55%] h-[55%] rounded-full bg-[#064e3b]/40 blur-[120px] animate-blob mix-blend-screen" />
-        <div className="absolute top-[10%]  right-[-15%] w-[65%] h-[65%] rounded-full bg-[#065f46]/35 blur-[140px] animate-blob animation-delay-3000 mix-blend-screen" />
-        <div className="absolute bottom-[-25%] left-[10%] w-[50%] h-[50%] rounded-full bg-[#047857]/30 blur-[130px] animate-blob animation-delay-5000 mix-blend-screen" />
-        <div className="absolute top-[45%] left-[35%]   w-[35%] h-[35%] rounded-full bg-[#10b981]/20 blur-[100px] animate-blob animation-delay-2000 direction-reverse mix-blend-screen" />
-        <div className="absolute bottom-[5%] right-[5%]  w-[28%] h-[28%] rounded-full bg-[#059669]/25 blur-[90px]  animate-blob animation-delay-4000 mix-blend-screen" />
-
-        {/* Layer 3 — Dot grid overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.055]"
-          style={{
-            backgroundImage: "radial-gradient(circle, rgba(52,211,153,0.8) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-
-        {/* Layer 4 — Scan line sweep */}
-        <div
-          className="absolute inset-x-0 h-[2px] animate-scan"
-          style={{
-            background: "linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.0) 15%, rgba(16,185,129,0.6) 40%, rgba(52,211,153,0.9) 50%, rgba(16,185,129,0.6) 60%, rgba(16,185,129,0.0) 85%, transparent 100%)",
-            filter: "blur(1px)",
-            animationDuration: "10s",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 h-[1px] animate-scan animation-delay-5000"
-          style={{
-            background: "linear-gradient(90deg, transparent 0%, rgba(5,150,105,0.0) 20%, rgba(5,150,105,0.4) 45%, rgba(5,150,105,0.7) 50%, rgba(5,150,105,0.4) 55%, rgba(5,150,105,0.0) 80%, transparent 100%)",
-            animationDuration: "14s",
-          }}
-        />
-
-        {/* Layer 5 — Floating micro-particles */}
-        {[
-          { left: "8%",  top: "20%", delay: "0s",   dur: "6s" },
-          { left: "18%", top: "65%", delay: "1.2s", dur: "7s" },
-          { left: "32%", top: "40%", delay: "2.4s", dur: "5s" },
-          { left: "48%", top: "75%", delay: "0.8s", dur: "8s" },
-          { left: "60%", top: "15%", delay: "3.1s", dur: "6.5s" },
-          { left: "72%", top: "55%", delay: "1.7s", dur: "7.5s" },
-          { left: "85%", top: "30%", delay: "0.4s", dur: "5.5s" },
-          { left: "92%", top: "70%", delay: "2.9s", dur: "9s" },
-          { left: "25%", top: "85%", delay: "4.0s", dur: "6.2s" },
-          { left: "55%", top: "50%", delay: "1.5s", dur: "8.5s" },
-          { left: "78%", top: "88%", delay: "3.5s", dur: "7.2s" },
-          { left: "42%", top: "10%", delay: "2.0s", dur: "5.8s" },
-        ].map((p, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              left: p.left, top: p.top,
-              width: i % 3 === 0 ? "3px" : i % 2 === 0 ? "2px" : "1.5px",
-              height: i % 3 === 0 ? "3px" : i % 2 === 0 ? "2px" : "1.5px",
-              background: i % 2 === 0 ? "rgba(52,211,153,0.7)" : "rgba(5,150,105,0.6)",
-              animation: `particle ${p.dur} ease-in-out infinite`,
-              animationDelay: p.delay,
-              boxShadow: i % 3 === 0 ? "0 0 6px rgba(16,185,129,0.8)" : "0 0 3px rgba(5,150,105,0.6)",
-            }}
-          />
-        ))}
-
-        {/* Layer 6 — Noise grain texture */}
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
-        />
+    <div className="min-h-[100dvh] relative flex flex-col overflow-x-hidden selection:bg-[#7c3aed]/30 selection:text-white" style={{fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif"}}>
+      {/* ── Static Background ── */}
+      <div className="fixed inset-0 pointer-events-none z-[-1]" aria-hidden="true">
+        {/* Top violet radial glow */}
+        <div className="absolute inset-0" style={{background:"radial-gradient(ellipse 90% 55% at 50% -10%, rgba(124,58,237,0.18) 0%, transparent 65%)"}} />
+        {/* Bottom subtle glow */}
+        <div className="absolute inset-0" style={{background:"radial-gradient(ellipse 60% 40% at 80% 110%, rgba(109,40,217,0.10) 0%, transparent 60%)"}} />
+        {/* Fine grid */}
+        <div className="absolute inset-0" style={{backgroundImage:"linear-gradient(rgba(167,139,250,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,0.04) 1px,transparent 1px)",backgroundSize:"72px 72px",opacity:1}} />
       </div>
 
       {/* Navigation */}
@@ -125,11 +52,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 overflow-hidden">
-                <Shield className="w-5 h-5 text-[#10b981] relative z-10 group-hover:scale-110 transition-transform duration-300" />
+                <Shield className="w-5 h-5 text-[#7c3aed] relative z-10 group-hover:scale-110 transition-transform duration-300" />
                 <div className="absolute inset-0 apple-gradient opacity-20 group-hover:opacity-40 transition-opacity" />
               </div>
               <span className="text-base sm:text-2xl font-bold tracking-tight text-white">
-                MohsinApex<span className="text-[#10b981]">-</span>Threats
+                MohsinApex<span className="text-[#7c3aed]">-</span>Threats
               </span>
             </Link>
 
@@ -178,7 +105,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-x-0 top-[72px] z-40 p-4 md:hidden"
           >
-            <div className="glass-card rounded-2xl overflow-hidden flex flex-col p-2 border border-[#10b981]/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            <div className="glass-card rounded-2xl overflow-hidden flex flex-col p-2 border border-[#7c3aed]/30 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
@@ -190,7 +117,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     }`}
                   >
                     <span className="font-medium">{link.label}</span>
-                    {isActive && <ChevronRight className="w-4 h-4 text-[#10b981]" />}
+                    {isActive && <ChevronRight className="w-4 h-4 text-[#7c3aed]" />}
                   </Link>
                 );
               })}
@@ -216,13 +143,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-white/10 bg-[#020a06]/80 backdrop-blur-md relative z-10">
+      <footer className="mt-auto border-t border-white/10 bg-[#09090b]/80 backdrop-blur-md relative z-10">
         <div className="container mx-auto px-4 py-8 md:py-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
             {/* Brand */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Shield className="w-5 h-5 text-[#059669]" />
+                <Shield className="w-5 h-5 text-[#6d28d9]" />
                 <span className="text-base font-bold text-white">MohsinApex-Threats</span>
               </div>
               <p className="text-sm text-white/55 max-w-sm leading-relaxed">
@@ -235,7 +162,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <h4 className="font-semibold text-white mb-3 text-sm">Quick Links</h4>
               <div className="grid grid-cols-2 gap-y-2 gap-x-4">
                 {navLinks.map(link => (
-                  <Link key={link.href} href={link.href} className="text-sm text-white/55 hover:text-[#10b981] transition-colors">
+                  <Link key={link.href} href={link.href} className="text-sm text-white/55 hover:text-[#7c3aed] transition-colors">
                     {link.label}
                   </Link>
                 ))}
@@ -251,17 +178,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   href="https://whatsapp.com/channel/0029VbD7VcTKbYMDv9CGcB1E"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#011a12]/15 border border-[#011a12]/35 text-white hover:bg-[#011a12]/30 hover:border-[#011a12]/60 transition-all text-sm font-medium group"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0f0b1e]/15 border border-[#0f0b1e]/35 text-white hover:bg-[#0f0b1e]/30 hover:border-[#0f0b1e]/60 transition-all text-sm font-medium group"
                 >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#34d399] shrink-0">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#a78bfa] shrink-0">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.405-.883-.733-1.48-1.64-1.653-1.937-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
                   </svg>
-                  <span className="group-hover:text-[#34d399] transition-colors">WhatsApp Channel</span>
+                  <span className="group-hover:text-[#a78bfa] transition-colors">WhatsApp Channel</span>
                 </a>
 
                 {/* Feedback widget */}
                 {fbState === "done" ? (
-                  <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#34d399]/10 border border-[#34d399]/30 text-[#34d399] text-sm">
+                  <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#a78bfa]/10 border border-[#a78bfa]/30 text-[#a78bfa] text-sm">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>Message sent!</span>
                   </div>
@@ -305,7 +232,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <button
                       type="submit"
                       disabled={fbState === "sending"}
-                      className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981] text-xs font-semibold hover:bg-[#10b981]/25 transition-all disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#7c3aed]/15 border border-[#7c3aed]/30 text-[#7c3aed] text-xs font-semibold hover:bg-[#7c3aed]/25 transition-all disabled:opacity-50"
                     >
                       <Send className="w-3 h-3" />
                       {fbState === "sending" ? "Sending…" : "Send"}
