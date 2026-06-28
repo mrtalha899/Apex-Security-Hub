@@ -35,11 +35,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* ── Animated Background ── */}
       <div className="fixed inset-0 pointer-events-none z-[-1]" aria-hidden="true">
         {/* Slow-breathing top glow */}
-        <div className="absolute inset-0 animate-glow-pulse" style={{background:"radial-gradient(ellipse 90% 55% at 50% -10%, rgba(124,58,237,0.20) 0%, transparent 65%)"}} />
+        <div className="absolute inset-0 animate-glow-pulse" style={{background:"radial-gradient(ellipse 90% 55% at 50% -10%, rgba(124,58,237,0.28) 0%, transparent 65%)", willChange:"opacity"}} />
         {/* Bottom ambient */}
-        <div className="absolute inset-0 animate-glow-pulse animation-delay-3000" style={{background:"radial-gradient(ellipse 60% 40% at 80% 110%, rgba(109,40,217,0.12) 0%, transparent 60%)", animationDirection:"reverse"}} />
-        {/* Drifting center orb */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full animate-orb-drift" style={{background:"radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%)"}} />
+        <div className="absolute inset-0 animate-glow-pulse animation-delay-3000" style={{background:"radial-gradient(ellipse 60% 40% at 80% 110%, rgba(109,40,217,0.18) 0%, transparent 60%)", animationDirection:"reverse", willChange:"opacity"}} />
+        {/* Drifting center orb — higher opacity so Chrome renders it */}
+        <div className="absolute top-1/2 left-1/2 w-[700px] h-[700px] rounded-full animate-orb-drift" style={{background:"radial-gradient(circle, rgba(124,58,237,0.18) 0%, rgba(109,40,217,0.08) 40%, transparent 70%)", willChange:"transform"}} />
         {/* Fine grid */}
         <div className="absolute inset-0" style={{backgroundImage:"linear-gradient(rgba(167,139,250,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,0.04) 1px,transparent 1px)",backgroundSize:"72px 72px"}} />
       </div>

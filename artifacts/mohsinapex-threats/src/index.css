@@ -348,19 +348,19 @@
   50%       { opacity: 0; }
 }
 
-/* Slow breathing glow — background radial pulse */
+/* Slow breathing glow — opacity only (transform breaks Chrome GPU compositing) */
 @keyframes glow-pulse {
-  0%, 100% { opacity: 0.7; transform: scale(1); }
-  50%       { opacity: 1;   transform: scale(1.08); }
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 1; }
 }
 
-/* Orb drift — gentle wandering center */
+/* Orb drift — baked-in centering so keyframes can override transform safely */
 @keyframes orb-drift {
-  0%   { transform: translate(-50%, -50%) translate(0px,    0px);   }
-  25%  { transform: translate(-50%, -50%) translate(60px,  -40px);  }
-  50%  { transform: translate(-50%, -50%) translate(-40px, -70px);  }
-  75%  { transform: translate(-50%, -50%) translate(-60px,  30px);  }
-  100% { transform: translate(-50%, -50%) translate(0px,    0px);   }
+  0%   { transform: translate(calc(-50% + 0px),   calc(-50% + 0px));   }
+  25%  { transform: translate(calc(-50% + 60px),  calc(-50% - 40px));  }
+  50%  { transform: translate(calc(-50% - 40px),  calc(-50% - 70px));  }
+  75%  { transform: translate(calc(-50% - 60px),  calc(-50% + 30px));  }
+  100% { transform: translate(calc(-50% + 0px),   calc(-50% + 0px));   }
 }
 
 /* ── Utility classes ── */
