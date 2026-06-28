@@ -21,7 +21,7 @@ function getErrorMessage(error: SearchError): { title: string; message: string; 
     return {
       title: "Restricted",
       message: apiMsg ?? "This number is restricted.",
-      color: "#22d3ee",
+      color: "#10b981",
     };
   }
   if (status === 404) {
@@ -35,7 +35,7 @@ function getErrorMessage(error: SearchError): { title: string; message: string; 
     return {
       title: "Service Unavailable",
       message: apiMsg ?? "Service temporarily unavailable. Please try again later.",
-      color: "#0ea5e9",
+      color: "#059669",
     };
   }
   return {
@@ -114,13 +114,13 @@ export default function Lookup() {
       >
         <div>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2 flex items-center gap-3">
-            <Search className="w-7 h-7 sm:w-8 sm:h-8 text-[#22d3ee] shrink-0" />
+            <Search className="w-7 h-7 sm:w-8 sm:h-8 text-[#10b981] shrink-0" />
             Intelligence Lookup
           </h1>
           <p className="text-white/60 text-sm sm:text-base">Secure database verification via licensed intelligence APIs.</p>
         </div>
-        <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full glass-card border-[#22d3ee]/30 shadow-[0_0_15px_rgba(34,211,238,0.15)] self-start">
-          <Shield className="w-4 h-4 text-[#22d3ee] shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full glass-card border-[#10b981]/30 shadow-[0_0_15px_rgba(16,185,129,0.15)] self-start">
+          <Shield className="w-4 h-4 text-[#10b981] shrink-0" />
           <span className="text-xs font-bold text-white tracking-wide whitespace-nowrap">PRO ACCESS ACTIVE</span>
         </div>
       </motion.div>
@@ -132,7 +132,7 @@ export default function Lookup() {
         transition={{ delay: 0.1 }}
         className="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 mb-6 relative overflow-hidden"
       >
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#0ea5e9]/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#059669]/10 rounded-full blur-[80px] pointer-events-none" />
 
         {/* Tabs */}
         <div className="flex p-1 bg-black/40 rounded-xl mb-6 relative z-10 border border-white/5 w-full">
@@ -156,7 +156,7 @@ export default function Lookup() {
 
         {/* Format hint */}
         <div className="flex items-start gap-2 mb-4 px-1 text-xs text-white/40">
-          <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#22d3ee]/60" />
+          <Info className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#10b981]/60" />
           {tab === "phone"
             ? "Accepted: 03XXXXXXXXX (11 digits), 3XXXXXXXXX (10 digits), or 92XXXXXXXXXX (12 digits)"
             : "Accepted: 13 consecutive digits, no dashes (e.g. 3520212345678)"}
@@ -166,8 +166,8 @@ export default function Lookup() {
         <form onSubmit={handleSearch} className="relative z-10 mb-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#22d3ee]/20 flex items-center justify-center pointer-events-none">
-                <Search className="w-3 h-3 text-[#22d3ee]" />
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#10b981]/20 flex items-center justify-center pointer-events-none">
+                <Search className="w-3 h-3 text-[#10b981]" />
               </div>
               <input
                 type={tab === "phone" ? "tel" : "text"}
@@ -180,13 +180,13 @@ export default function Lookup() {
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#22d3ee]/50 focus:ring-1 focus:ring-[#22d3ee]/50 transition-all font-mono tracking-wider text-base"
+                className="w-full bg-black/40 border border-white/10 rounded-xl py-4 pl-14 pr-4 text-white placeholder:text-white/30 focus:outline-none focus:border-[#10b981]/50 focus:ring-1 focus:ring-[#10b981]/50 transition-all font-mono tracking-wider text-base"
               />
             </div>
             <button
               type="submit"
               disabled={activeLoading || !inputValue.trim()}
-              className="px-6 py-4 rounded-xl apple-gradient text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] active:scale-95 transition-all flex items-center justify-center gap-2 min-h-[56px] sm:min-w-[160px] text-base"
+              className="px-6 py-4 rounded-xl apple-gradient text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] active:scale-95 transition-all flex items-center justify-center gap-2 min-h-[56px] sm:min-w-[160px] text-base"
             >
               {activeLoading ? (
                 <>
@@ -216,8 +216,8 @@ export default function Lookup() {
             className="flex flex-col items-center justify-center py-12 glass-card rounded-2xl sm:rounded-3xl"
           >
             <div className="w-16 h-16 relative mb-6">
-              <div className="absolute inset-0 border-t-2 border-[#22d3ee] rounded-full animate-spin" />
-              <div className="absolute inset-2 border-r-2 border-[#0ea5e9] rounded-full animate-spin direction-reverse" />
+              <div className="absolute inset-0 border-t-2 border-[#10b981] rounded-full animate-spin" />
+              <div className="absolute inset-2 border-r-2 border-[#059669] rounded-full animate-spin direction-reverse" />
               <Shield className="absolute inset-0 m-auto w-6 h-6 text-white/50" />
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Interfacing with secure database</h3>
@@ -257,11 +257,11 @@ export default function Lookup() {
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#67e8f9] shrink-0" />
+                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#34d399] shrink-0" />
                 Record Verified
               </h2>
               {data.type === "cnic" && data.total && (
-                <div className="px-4 py-1.5 rounded-full bg-[#0ea5e9]/20 border border-[#0ea5e9]/40 text-[#22d3ee] font-bold text-sm">
+                <div className="px-4 py-1.5 rounded-full bg-[#059669]/20 border border-[#059669]/40 text-[#10b981] font-bold text-sm">
                   {data.total} SIM{data.total > 1 ? "s" : ""} Found
                 </div>
               )}
@@ -270,7 +270,7 @@ export default function Lookup() {
             {/* Phone result — single record */}
             {data.type === "phone" && !Array.isArray(data.data) && (
               <div className="relative p-[1px] rounded-2xl sm:rounded-3xl gradient-border-animated">
-                <div className="glass-card bg-[#030a0f]/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 w-full border-none">
+                <div className="glass-card bg-[#020a06]/90 rounded-2xl sm:rounded-3xl p-5 sm:p-8 w-full border-none">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {[
                       { label: "Full Name",          value: data.data.Name,            id: "name" },
@@ -282,7 +282,7 @@ export default function Lookup() {
                         key={field.id}
                         className={`bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col relative group ${field.full ? "sm:col-span-2" : ""}`}
                       >
-                        <span className="text-[10px] uppercase font-bold text-[#22d3ee] tracking-widest mb-1">{field.label}</span>
+                        <span className="text-[10px] uppercase font-bold text-[#10b981] tracking-widest mb-1">{field.label}</span>
                         <div className="flex items-center justify-between gap-2 min-w-0">
                           <span className="text-base sm:text-lg text-white font-mono break-all leading-tight pr-2">{field.value}</span>
                           <button
@@ -291,7 +291,7 @@ export default function Lookup() {
                             title="Copy to clipboard"
                           >
                             {copiedId === field.id
-                              ? <CheckCircle2 className="w-4 h-4 text-[#67e8f9]" />
+                              ? <CheckCircle2 className="w-4 h-4 text-[#34d399]" />
                               : <Copy className="w-4 h-4" />}
                           </button>
                         </div>
@@ -306,7 +306,7 @@ export default function Lookup() {
             {data.type === "cnic" && Array.isArray(data.data) && (
               <div className="space-y-3">
                 {data.data.map((record, index) => (
-                  <div key={index} className="glass-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#22d3ee] hover:border-l-[#0ea5e9] transition-colors">
+                  <div key={index} className="glass-card rounded-xl sm:rounded-2xl p-4 sm:p-5 border-l-4 border-l-[#10b981] hover:border-l-[#059669] transition-colors">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="flex flex-col">
                         <span className="text-[10px] uppercase font-bold text-white/40 tracking-widest mb-1">Name</span>
@@ -322,7 +322,7 @@ export default function Lookup() {
                             title="Copy mobile"
                           >
                             {copiedId === `mob-${index}`
-                              ? <CheckCircle2 className="w-3 h-3 text-[#67e8f9]" />
+                              ? <CheckCircle2 className="w-3 h-3 text-[#34d399]" />
                               : <Copy className="w-3 h-3" />}
                           </button>
                         </span>

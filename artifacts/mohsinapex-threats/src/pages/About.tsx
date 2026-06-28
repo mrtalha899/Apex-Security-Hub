@@ -30,12 +30,12 @@ export default function About() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-card rounded-2xl p-6 md:p-8 mb-6 relative overflow-hidden text-center flex flex-col items-center border-[#22d3ee]/20"
+        className="glass-card rounded-2xl p-6 md:p-8 mb-6 relative overflow-hidden text-center flex flex-col items-center border-[#10b981]/20"
       >
         <div className="absolute top-0 inset-x-0 h-0.5 apple-gradient" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-[#0ea5e9]/10 blur-[80px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-[#059669]/10 blur-[80px] rounded-full pointer-events-none" />
 
-        <div className="w-28 h-28 rounded-full border-2 border-[#22d3ee]/60 mb-4 relative z-10 shadow-[0_0_32px_rgba(240,180,41,0.3)] overflow-hidden shrink-0">
+        <div className="w-28 h-28 rounded-full border-2 border-[#10b981]/60 mb-4 relative z-10 shadow-[0_0_32px_rgba(240,180,41,0.3)] overflow-hidden shrink-0">
           <img
             src="/mohsin-profile.jpg"
             alt="Mohsin Raza"
@@ -44,7 +44,7 @@ export default function About() {
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold text-white mb-1 relative z-10">Mohsin Raza</h1>
-        <p className="text-base text-[#22d3ee] font-medium tracking-wide mb-4 uppercase relative z-10">
+        <p className="text-base text-[#10b981] font-medium tracking-wide mb-4 uppercase relative z-10">
           Full Stack Developer & Digital Security Expert
         </p>
         <p className="text-white/70 max-w-2xl leading-relaxed text-sm sm:text-base relative z-10 font-light">
@@ -62,8 +62,8 @@ export default function About() {
             className="glass-card rounded-2xl p-5"
           >
             <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#0ea5e9]/20 flex items-center justify-center">
-                <Shield className="w-3.5 h-3.5 text-[#0ea5e9]" />
+              <div className="w-7 h-7 rounded-lg bg-[#059669]/20 flex items-center justify-center">
+                <Shield className="w-3.5 h-3.5 text-[#059669]" />
               </div>
               Why I Built This
             </h2>
@@ -90,9 +90,9 @@ export default function About() {
                 <motion.div
                   key={i}
                   variants={itemVariants}
-                  className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:bg-white/10 hover:border-[#22d3ee]/30 transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:bg-white/10 hover:border-[#10b981]/30 transition-colors"
                 >
-                  <skill.icon className="w-3.5 h-3.5 text-[#22d3ee] shrink-0" />
+                  <skill.icon className="w-3.5 h-3.5 text-[#10b981] shrink-0" />
                   {skill.label}
                 </motion.div>
               ))}
